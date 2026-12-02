@@ -629,7 +629,7 @@ function App() {
 
             <p className="hero-subtitle">
               I&apos;m <strong>Hailemichael Tesfaye Mekuria</strong>, an{' '}
-              <strong>Agentic AI & Full-Stack Developer</strong> from Ethiopia. I architect
+              <strong>Agentic AI & Full-Stack Engineer</strong> from Ethiopia. I architect
               autonomous multi-agent digital twins, sovereign privacy defense systems,
               and high-fidelity web platforms.
             </p>
@@ -654,7 +654,7 @@ function App() {
 
               <a
                 className="button button-quiet"
-                href="https://drive.google.com/file/d/15xTSDv8rZOtgteEnrsfQK1T5HQawSahL/view?usp=sharing"
+                href="https://drive.google.com/file/d/1E5KN3Ly_dk847LiMAxsHTQyC3y6biGLI/view?usp=sharing"
                 target="_blank"
                 rel="noreferrer"
                 onClick={() => playCyberSound(800, 0.05)}
