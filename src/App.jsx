@@ -114,7 +114,7 @@ const projects = [
     category: 'AGENTIC AI / THEOLOGY & RAG',
     filterTag: 'agentic',
     badge: 'ORTHODOX AI',
-    title: 'LIQU YOHANNES AFEWOK',
+    title: 'LIQU YOHANNES AFEWORK',
     subtitle: 'Ethiopian Orthodox Tewahedo Christian AI Teacher',
     description:
       'An interactive Ethiopian Orthodox Tewahedo Christian AI teacher for theology, Scripture study, spiritual education, and multilingual learning, designed to make Orthodox knowledge more accessible through AI.',
