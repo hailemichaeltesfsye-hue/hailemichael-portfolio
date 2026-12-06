@@ -18,7 +18,7 @@ import {
 import { useEffect, useRef, useState } from 'react'
 
 const CV_PDF_PATH = '/assets/aistudio/my_cv_latest_2026_27__1__54ec1481.pdf'
-const PROFILE_PHOTO_PATH = '/assets/aistudio/5765085527584477520_7c3e3df8.jpg'
+const PROFILE_PHOTO_PATH = '/cybernetic-profile.jpg'
 const NSK_CERT_URL =
   'https://drive.google.com/file/d/1S29ymwukJFc3Lo-gzVBB-_npnx7nGkqE/view?usp=sharing'
 
