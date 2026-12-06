@@ -731,6 +731,8 @@ function App() {
     setFormSubmitting(true)
     setFormStatus({ type: '', text: '' })
 
+    const web3formsKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim()
+
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
@@ -743,11 +745,39 @@ function App() {
           type: 'error',
           text: data.error || 'Please check the form fields and try again.',
         })
-      } else if (data.delivered) {
+        return
+      }
+
+      let delivered = Boolean(data.delivered)
+      const channels = Array.isArray(data.channels) ? [...data.channels] : []
+
+      if (web3formsKey && !formState.website) {
+        const w3Res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            access_key: web3formsKey,
+            subject: `[Portfolio Inquiry] ${formState.topic} — ${formState.name}`,
+            from_name: `${formState.name} (Portfolio)`,
+            name: formState.name.trim(),
+            email: formState.email.trim(),
+            replyto: formState.email.trim(),
+            message: `Topic: ${formState.topic}\nSender Email: ${formState.email.trim()}\n\n${formState.message.trim()}`,
+          }),
+        })
+        const w3Data = await w3Res.json().catch(() => null)
+        if (w3Res.ok && w3Data?.success) {
+          delivered = true
+          if (!channels.includes('email')) channels.push('email')
+        }
+      }
+
+      if (delivered) {
         const viaTelegramOnly =
-          Array.isArray(data.channels) &&
-          data.channels.length === 1 &&
-          data.channels[0] === 'telegram'
+          channels.length === 1 && channels[0] === 'telegram'
         setFormStatus({
           type: 'ok',
           text: viaTelegramOnly

@@ -72,7 +72,6 @@ export default async function handler(req: ServerlessReq, res: ServerlessRes) {
   }
 
   const resendKey = process.env.RESEND_API_KEY?.trim();
-  const web3formsKey = process.env.WEB3FORMS_ACCESS_KEY?.trim();
   const telegramToken = process.env.TELEGRAM_BOT_TOKEN?.trim();
   const telegramChatId = process.env.TELEGRAM_CHAT_ID?.trim();
 
@@ -105,38 +104,6 @@ export default async function handler(req: ServerlessReq, res: ServerlessRes) {
         });
         if (!response.ok) {
           throw new Error(`Resend HTTP ${response.status}`);
-        }
-        return 'email' as const;
-      })(),
-    );
-  }
-
-  if (web3formsKey) {
-    tasks.push(
-      (async () => {
-        const response = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-            'User-Agent': 'Hailemichael-Portfolio/1.0',
-          },
-          body: JSON.stringify({
-            access_key: web3formsKey,
-            subject: `[Portfolio Inquiry] ${topic} — ${name}`,
-            from_name: `${name} (Portfolio)`,
-            name,
-            email,
-            replyto: email,
-            message: `Topic: ${topic}\nSender Email: ${email}\n\n${message}`,
-          }),
-          signal: AbortSignal.timeout(8000),
-        });
-        const data = (await response.json().catch(() => null)) as {
-          success?: boolean;
-        } | null;
-        if (!response.ok || !data?.success) {
-          throw new Error(`Web3Forms HTTP ${response.status}`);
         }
         return 'email' as const;
       })(),
