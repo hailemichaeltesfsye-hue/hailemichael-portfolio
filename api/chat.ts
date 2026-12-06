@@ -118,6 +118,87 @@ export default async function handler(req: ServerlessReq, res: ServerlessRes) {
       text: item.text.slice(0, 1200),
     }));
 
+function isTransientGeminiError(err: unknown): boolean {
+  const msg = err instanceof Error ? err.message : String(err ?? '');
+  return (
+    msg.includes('503') ||
+    msg.includes('UNAVAILABLE') ||
+    msg.includes('429') ||
+    msg.includes('RESOURCE_EXHAUSTED') ||
+    msg.toLowerCase().includes('high demand') ||
+    msg.toLowerCase().includes('overloaded') ||
+    msg.toLowerCase().includes('fetch failed')
+  );
+}
+
+function formatGeminiError(err: unknown): { status: number; message: string } {
+  const raw = err instanceof Error ? err.message : 'Unable to reach Gemini API.';
+  let code = raw.includes('429') ? 429 : raw.includes('503') ? 503 : 500;
+  let message = raw;
+
+  const jsonStart = raw.indexOf('{');
+  if (jsonStart !== -1) {
+    try {
+      const parsed = JSON.parse(raw.slice(jsonStart)) as {
+        error?: { code?: number; message?: string };
+      };
+      if (typeof parsed?.error?.code === 'number') {
+        code = parsed.error.code;
+      }
+      if (typeof parsed?.error?.message === 'string') {
+        message = parsed.error.message;
+      }
+    } catch {
+      // Keep raw string if not valid JSON
+    }
+  }
+
+  if (code === 503 || message.toLowerCase().includes('high demand')) {
+    return {
+      status: 503,
+      message:
+        'Gemini is experiencing brief high demand right now. Please try your question again in a few seconds.',
+    };
+  }
+  if (code === 429) {
+    return {
+      status: 429,
+      message: 'Rate limit reached temporarily. Please wait a moment and try again.',
+    };
+  }
+  return { status: code >= 400 && code < 600 ? code : 500, message };
+}
+
+async function generateWithRetry(
+  ai: GoogleGenAI,
+  contents: Array<{ role: string; parts: Array<{ text: string }> }>,
+) {
+  const delays = [650, 1500];
+  let lastError: unknown;
+
+  for (let attempt = 0; attempt <= delays.length; attempt++) {
+    try {
+      return await ai.models.generateContent({
+        model: 'gemini-4-hydrogen',
+        contents,
+        config: {
+          systemInstruction: PORTFOLIO_KNOWLEDGE_BASE,
+          thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+        },
+      });
+    } catch (err) {
+      lastError = err;
+      if (attempt < delays.length && isTransientGeminiError(err)) {
+        const jitter = Math.floor(Math.random() * 200);
+        await new Promise((r) => setTimeout(r, delays[attempt] + jitter));
+        continue;
+      }
+      throw err;
+    }
+  }
+  throw lastError;
+}
+
   try {
     const ai = new GoogleGenAI({
       apiKey,
@@ -136,14 +217,7 @@ export default async function handler(req: ServerlessReq, res: ServerlessRes) {
       { role: 'user', parts: [{ text: message }] },
     ];
 
-    const response = await ai.models.generateContent({
-      model: 'gemini-4-hydrogen',
-      contents,
-      config: {
-        systemInstruction: PORTFOLIO_KNOWLEDGE_BASE,
-        thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-      },
-    });
+    const response = await generateWithRetry(ai, contents);
 
     const reply = response.text?.trim();
     if (!reply) {
@@ -154,9 +228,7 @@ export default async function handler(req: ServerlessReq, res: ServerlessRes) {
 
     return res.status(200).json({ reply });
   } catch (err) {
-    const errorMsg =
-      err instanceof Error ? err.message : 'Unable to reach Gemini API.';
-    const status = errorMsg.includes('429') ? 429 : 500;
-    return res.status(status).json({ error: errorMsg });
+    const formatted = formatGeminiError(err);
+    return res.status(formatted.status).json({ error: formatted.message });
   }
 }

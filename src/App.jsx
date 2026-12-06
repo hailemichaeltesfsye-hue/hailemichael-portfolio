@@ -1385,6 +1385,49 @@ function App() {
   )
 }
 
+function renderInlineTokens(line) {
+  const tokenRegex = /(\*\*[^*]+\*\*|`[^`]+`|https?:\/\/[^\s)]+)/g
+  const parts = line.split(tokenRegex)
+
+  return parts.map((part, idx) => {
+    if (!part) return null
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return <strong key={idx}>{part.slice(2, -2)}</strong>
+    }
+    if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
+      return <code key={idx}>{part.slice(1, -1)}</code>
+    }
+    if (/^https?:\/\//.test(part)) {
+      return (
+        <a key={idx} href={part} target="_blank" rel="noreferrer">
+          {part}
+        </a>
+      )
+    }
+    return <span key={idx}>{part}</span>
+  })
+}
+
+function FormattedTerminalOutput({ text }) {
+  const lines = String(text || '').split('\n')
+
+  return (
+    <>
+      {lines.map((rawLine, idx) => {
+        const line = rawLine.replace(/^\s*\*\s+/, '• ')
+        if (!line.trim()) {
+          return <div key={idx} className="term-spacer" />
+        }
+        return (
+          <div key={idx} className="term-output-line">
+            {renderInlineTokens(line)}
+          </div>
+        )
+      })}
+    </>
+  )
+}
+
 function AgentConsole() {
   const [history, setHistory] = useState([
     {
@@ -1505,7 +1548,7 @@ function AgentConsole() {
               <span>{item.cmd}</span>
             </div>
             <div className={`term-output ${item.isError ? 'is-error' : ''}`}>
-              {item.output}
+              <FormattedTerminalOutput text={item.output} />
             </div>
           </div>
         ))}

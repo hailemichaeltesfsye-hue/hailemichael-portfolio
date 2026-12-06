@@ -1082,12 +1082,38 @@ section[id] {
 
 .term-output {
   color: #e6e5df;
-  white-space: pre-wrap;
-  padding: 10px 14px;
+  padding: 12px 14px;
   background: rgba(255, 255, 255, 0.025);
   border: 1px solid var(--line);
   border-radius: 6px;
   margin-top: 8px;
+}
+
+.term-output-line {
+  line-height: 1.65;
+}
+
+.term-spacer {
+  height: 8px;
+}
+
+.term-output strong {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.term-output code {
+  color: var(--mint);
+  background: rgba(128, 200, 173, 0.1);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 12.5px;
+}
+
+.term-output a {
+  color: var(--mint);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .term-output.is-error {
