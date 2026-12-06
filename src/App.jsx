@@ -1,603 +1,616 @@
 import {
   ArrowUpRight,
   Award,
-  Bot,
-  Building2,
   Check,
-  ChevronDown,
-  ChevronRight,
   Code2,
   Copy,
-  Cpu,
   Database,
   ExternalLink,
   GitFork,
-  Globe2,
-  Headphones,
-  Layers,
   Mail,
   Menu,
-  MessageSquare,
-  Mic,
   Network,
-  Pause,
-  Play,
-  Radio,
-  RotateCcw,
+  Phone,
   Send,
-  Shield,
-  Sparkles,
   Terminal,
-  Volume2,
-  VolumeX,
   X,
-  Zap,
 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 
-// Spoken greeting script
-const GREETING_SPEECH =
-  "Hello, and welcome to my portfolio! I am Hailemichael Tesfaye Mekuria, an Agentic AI and Full-Stack Developer from Ethiopia. I architect autonomous multi-agent systems, including NEXUS: The Living City for Addis Ababa, NetsaGuard AI, and decentralized healthcare diagnostic platforms. Explore my live deployments, inspect the autonomous DAG architectures, or test the interactive terminal below. Let us engineer the next frontier of intelligence together!"
+const CV_PDF_PATH = '/assets/aistudio/my_cv_latest_2026_27__1__54ec1481.pdf'
+const PROFILE_PHOTO_PATH = '/assets/aistudio/5765085527584477520_7c3e3df8.jpg'
+const NSK_CERT_URL =
+  'https://drive.google.com/file/d/1S29ymwukJFc3Lo-gzVBB-_npnx7nGkqE/view?usp=sharing'
 
-// Projects dataset (100% Based on Real Systems - Clean, Validated & High-Impact)
-const projects = [
+const flagshipProjects = [
   {
+    id: 'nexus',
     number: '01',
-    category: 'URBAN DIGITAL TWIN / AGENTIC OS',
-    filterTag: 'agentic',
-    badge: '🏆 META HACKATHON ($150K)',
+    category: 'Urban Digital Twin',
+    context: 'Meta Global AI Hackathon · 2026',
     title: 'NEXUS: The Living City',
-    subtitle: 'Autonomous AI Digital Twin & Metropolitan OS for Addis Ababa (ኔክሰስ አዲስ አበባ)',
+    subtitle: 'Autonomous Multi-Agent Emergency Digital Twin for Addis Ababa',
     description:
-      'Flagship submission for the Meta Global AI Developer Hackathon. An autonomous municipal digital twin orchestrating 11 cognitive city-governance agents, real-time orbital satellite telemetry, zero-shot computer vision hazard segmentation, and dual Amharic/English voice dispatch.',
+      '3D geospatial urban digital twin integrating an 11-node multi-agent neural mesh, real-time hazard simulation, Drone Cam + Meta SAM vision, and bilingual Amharic/English emergency dispatch.',
     stack: [
+      'TypeScript',
+      'React',
+      'Mapbox 3D',
+      'Three.js',
       'Meta Llama 3.3 70B',
       'Modal H100 GPU',
       'Meta SAM Vision',
       'Llama-Guard 3',
-      'TypeScript',
-      'Three.js',
-      'Vercel',
     ],
-    accent: 'flagship',
-    icon: Building2,
+    accent: '#d5ae57',
     github: 'https://github.com/hailemichaeltesfsye-hue/-nexus-the-living-city',
-    demos: [
-      {
-        label: 'Live Production Demo',
-        href: 'https://nexus-the-living-city.vercel.app',
-      },
-    ],
+    demo: 'https://nexus-the-living-city.vercel.app/',
+    diagramType: 'nexus',
+    caseStudy: {
+      problem:
+        'Urban emergency coordination across traffic corridors, power capacity, and hospital ICU beds requires fast spatial awareness and multilingual triage without allowing autonomous LLM outputs to trigger unsafe physical actions.',
+      architecture: [
+        '11-node multi-agent neural mesh coordinating bilingual (Amharic & English) emergency triage, hospital resource matching, and corridor routing.',
+        'Autonomous Perception & Drone Vision combining Drone Cam feeds with Meta SAM Vision + Llama perception pipelines for hazard segmentation.',
+        'Future Simulator & self-healing urban grid modeling traffic flow, power capacity, and hospital ICU allocation under simulated disruptions.',
+      ],
+      safety:
+        'Implemented a real-time Llama-Guard 3 constitutional audit engine computing effectiveness and safety margins, backed by deterministic safety-veto overrides on autonomous dispatch decisions.',
+    },
   },
   {
+    id: 'falcon',
     number: '02',
-    category: 'DIGITAL RIGHTS / AGENTIC SYSTEMS',
-    filterTag: 'agentic',
-    badge: 'LANGGRAPH DAG',
-    title: 'NetsaGuard AI',
-    subtitle: 'Privacy-Preserving Multilingual Agentic Content Safety Hub',
+    category: 'Security Operations',
+    context: 'Multi-Agent SOC · 2026',
+    title: 'FalconStream SOC',
+    subtitle: '6-Stage Multi-Agent Security Operations Pipeline',
     description:
-      'Africa-first digital rights defense platform countering online harassment and platform throttling. Implements stateful multi-agent LangGraph orchestration with localized PII/PHI sanitization and Model Context Protocol (FastMCP).',
-    stack: ['React PWA', 'LangGraph', 'Groq API', 'ChromaDB', 'FastMCP', 'Firebase'],
-    accent: 'mint',
-    icon: Shield,
-    github: 'https://github.com/hailemichaeltesfsye-hue/netsaguard-ai',
-    demos: [
-      {
-        label: 'Live Demo',
-        href: 'https://netsaguard-ai.vercel.app/',
-      },
+      'Automated Security Operations Center investigation pipeline handling alert intake, threat hunting with AbuseIPDB, compliance review, and structured reporting with a mandatory Human-In-The-Loop approval gate.',
+    stack: [
+      'Python',
+      'Streamlit',
+      'LangGraph',
+      'Groq',
+      'AbuseIPDB',
+      'LangSmith',
+      'pytest',
+      'uv',
     ],
+    accent: '#80c8ad',
+    github: 'https://github.com/hailemichaeltesfsye-hue/soc-agent-workforce',
+    demo: 'https://soc-agent-workforce-2ltjjgpd7uuoyz3pnhpvcu.streamlit.app/',
+    diagramType: 'falcon',
+    caseStudy: {
+      problem:
+        'Tier-1 SOC analysts spend significant time triaging repetitive alerts, enriching IPs across threat feeds, and drafting compliance-ready incident reports before escalation.',
+      architecture: [
+        '6-stage collaborative workflow spanning SOC Manager, Alert Analyst, Threat Hunter, Compliance, Reporter, and Human Approval.',
+        'Live Streamlit Analyst Portal featuring alert queue management, Critical/High severity filtering, interactive flow graph, and Investigation, Evidence, Compliance, and Report tabs.',
+        'Full execution observability via LangSmith tracing and external IP reputation enrichment via AbuseIPDB.',
+      ],
+      safety:
+        'Enforced a mandatory Human-In-The-Loop (HITL) approval gate before case closure or escalation, paired with unit and integration test coverage written with pytest and managed via uv.',
+    },
   },
   {
+    id: 'medvoice',
     number: '03',
-    category: 'HEALTHCARE AI / AGENTIC SYSTEMS',
-    filterTag: 'agentic',
-    badge: 'P2P CONSENSUS',
-    title: 'AI-Driven Healthcare Diagnostic Loop',
-    subtitle: 'Autonomous P2P Multi-Agent Diagnostic Platform',
+    category: 'Clinical Triage AI',
+    context: 'AssemblyAI Hackathon · 2026',
+    title: 'MedVoice AI',
+    subtitle: 'Multilingual Voice Assistant & 9-Node Diagnostic Mesh',
     description:
-      'Autonomous peer-to-peer multi-agent healthcare diagnostic platform with a live motion graph UI, enabling real-time collaborative diagnosis and consensus across distributed diagnostic agents.',
-    stack: ['Python', 'LangChain', 'FastAPI', 'ChromaDB', 'Streamlit UI', 'Medical Graph'],
-    accent: 'gold',
-    icon: Network,
+      'Autonomous voice clinical intake and diagnostic platform supporting 6 languages (Amharic, English, Arabic, Chinese, French, Hindi) across a 9-node peer-to-peer LangGraph workflow with HIPAA PII/PHI redaction.',
+    stack: [
+      'Python',
+      'LangGraph',
+      'AssemblyAI SDK',
+      'FastAPI',
+      'ChromaDB',
+      'Streamlit',
+      'LangChain',
+    ],
+    accent: '#e6856c',
     github: 'https://github.com/hailemichaeltesfsye-hue/healthcare-diagnostic-loop-v2',
-    demos: [
-      {
-        label: 'Live Demo',
-        href: 'https://healthcare-diagnostic-loop-v2-euskzvszeyupkabzgrz9z2.streamlit.app/',
-      },
-    ],
+    demo: 'https://healthcare-diagnostic-loop-v2-euskzvszeyupkabzgrz9z2.streamlit.app/',
+    diagramType: 'medvoice',
+    caseStudy: {
+      problem:
+        'Multilingual clinical intake requires accurate speech capture and structured triage while protecting patient privacy and preventing unverified LLM guidance on acute emergency symptoms.',
+      architecture: [
+        '9-node peer-to-peer LangGraph DAG: Voice Intake, Emergency Red-Flag Triage, ChromaDB RAG Researcher, Tree-of-Thoughts Diagnostic Reasoning, Self-Healing Critic, Compliance Guard, and HITL Physician Gate.',
+        'Multilingual audio intake via AssemblyAI SDK supporting Amharic, English, Arabic, Chinese, French, and Hindi.',
+      ],
+      safety:
+        'Built pre-LLM HIPAA PII/PHI redaction, deterministic emergency red-flag screening before model synthesis, and self-healing critic verification loops ending at a mandatory Physician HITL gate.',
+    },
   },
   {
+    id: 'netsaguard',
     number: '04',
-    category: 'AGENTIC AI / THEOLOGY & RAG',
-    filterTag: 'agentic',
-    badge: 'ORTHODOX AI',
-    title: 'LIQU YOHANNES AFEWORK',
-    subtitle: 'Ethiopian Orthodox Tewahedo Christian AI Teacher',
+    category: 'LLM Guardrails',
+    context: 'Digital Rights & MCP · 2025–2026',
+    title: 'NetsaGuard AI',
+    subtitle: 'Prompt-Injection Detection & Privacy Guardrail Layer',
     description:
-      'An interactive Ethiopian Orthodox Tewahedo Christian AI teacher for theology, Scripture study, spiritual education, and multilingual learning, designed to make Orthodox knowledge more accessible through AI.',
-    stack: ['AI', 'RAG', 'LangGraph', 'Multilingual', 'Theology', 'Education'],
-    accent: 'coral',
-    icon: Sparkles,
-    github: 'https://github.com/hailemichaeltesfsye-hue/liqu-yohannes-afework',
-    demos: [
-      {
-        label: 'Live Demo',
-        href: 'https://liqu-yohannes-afework.vercel.app/',
-      },
+      'Privacy-preserving multilingual content safety hub and prompt-injection defense layer built with stateful LangGraph orchestration, pre-LLM PII sanitization, ChromaDB, and Model Context Protocol (FastMCP).',
+    stack: [
+      'Python',
+      'LangGraph',
+      'FastAPI',
+      'FastMCP',
+      'ChromaDB',
+      'Groq API',
+      'React PWA',
+      'Firebase',
     ],
-  },
-  {
-    number: '05',
-    category: 'FULL-STACK ARCHITECTURE',
-    filterTag: 'fullstack',
-    badge: 'COMMERCIAL E-COMMERCE',
-    title: 'Amazon Clone Architecture',
-    subtitle: 'High-Fidelity E-Commerce Microservices Engine',
-    description:
-      'Production-grade commercial e-commerce replica mimicking the Amazon architecture, integrating RESTful microservices, Stripe payments, and a relational MySQL database with secure token authentication.',
-    stack: ['React', 'Node.js', 'Express', 'MySQL', 'Stripe API', 'Firebase'],
-    accent: 'lavender',
-    icon: Globe2,
-    github: 'https://github.com/hailemichaeltesfsye-hue/amazon-clone-backend',
-    demos: [
-      {
-        label: 'Live Demo',
-        href: 'https://amazon-clone-frontend-mxye-pwtq42tun-coremind2.vercel.app/',
-      },
-      {
-        label: 'Frontend Repo',
-        href: 'https://github.com/hailemichaeltesfsye-hue/amazon-clone-frontend',
-      },
-    ],
-  },
-  {
-    number: '06',
-    category: 'FULL-STACK ARCHITECTURE',
-    filterTag: 'fullstack',
-    badge: 'COMMUNITY PLATFORM',
-    title: 'Evangadi Forum',
-    subtitle: 'Full-Stack Q&A Community Platform',
-    description:
-      'Full-stack question-and-answer forum platform enabling users to post questions, submit answers, and engage in threaded discussions, backed by a secure REST API and MySQL database.',
-    stack: ['React', 'Node.js', 'Express', 'MySQL', 'JWT Auth'],
-    accent: 'mint',
-    icon: MessageSquare,
-    github: 'https://github.com/hailemichaeltesfsye-hue/evangadi-backend',
-    demos: [
-      {
-        label: 'Live Demo',
-        href: 'https://evangadi-frontend-b6mf1540a-coremind2.vercel.app',
-      },
-      {
-        label: 'Frontend Repo',
-        href: 'https://github.com/hailemichaeltesfsye-hue/evangadi-frontend',
-      },
-    ],
+    accent: '#b9a8dc',
+    github: 'https://github.com/hailemichaeltesfsye-hue/netsaguard-ai',
+    demo: 'https://netsaguard-ai.vercel.app/',
+    diagramType: 'netsaguard',
+    caseStudy: {
+      problem:
+        'LLM-enabled workflows and community moderation tools face prompt-injection attacks and accidental exposure of sensitive identifiers when untrusted user text reaches model tools.',
+      architecture: [
+        'Stateful LangGraph guardrail pipeline separating untrusted input sanitization from tool-calling execution.',
+        'Standardized external tool interfaces implemented via Model Context Protocol (FastMCP) and grounded against ChromaDB embeddings.',
+      ],
+      safety:
+        'Runs localized PII/PHI sanitization and prompt-injection classification before downstream inference, blocking unauthorized tool calls at the protocol boundary.',
+    },
   },
 ]
 
-// Architecture DAG stages
+const foundationalProjects = [
+  {
+    title: 'E-Commerce Platform',
+    meta: 'React · Node.js · Express · Firebase · Stripe',
+    description:
+      'Full-stack store featuring authentication, persistent shopping carts in Firestore, and Stripe checkout.',
+    github: 'https://github.com/hailemichaeltesfsye-hue/amazon-clone-backend',
+    secondaryRepo: 'https://github.com/hailemichaeltesfsye-hue/amazon-clone-frontend',
+    demo: 'https://amazon-clone-frontend-mxye-pwtq42tun-coremind2.vercel.app/',
+  },
+  {
+    title: 'Evangadi Q&A Forum',
+    meta: 'React · Node.js · Express · MySQL · JWT',
+    description:
+      'Threaded community question-and-answer platform backed by a REST API and relational MySQL schema.',
+    github: 'https://github.com/hailemichaeltesfsye-hue/evangadi-backend',
+    secondaryRepo: 'https://github.com/hailemichaeltesfsye-hue/evangadi-frontend',
+    demo: 'https://evangadi-frontend-b6mf1540a-coremind2.vercel.app',
+  },
+  {
+    title: 'Liqu Yohannes Afework',
+    meta: 'LangGraph · RAG · Multilingual AI',
+    description:
+      'Interactive Ethiopian Orthodox Tewahedo Christian educational assistant grounded in retrieved theological texts.',
+    github: 'https://github.com/hailemichaeltesfsye-hue/liqu-yohannes-afework',
+    demo: 'https://liqu-yohannes-afework.vercel.app/',
+  },
+]
+
 const architectureStages = [
   {
     id: '01',
-    title: 'Ingestion & Local PII Filter',
-    subtitle: 'Data Sovereignty & Regex Sanitization',
-    desc: 'Before any prompt hits the LLM inference layer, local regex and semantic filters strip sensitive PII/PHI (phone numbers, national IDs, medical identifiers) entirely client-side, guaranteeing sovereign privacy.',
-    tech: 'Local Regex • Spacy Semantic Guard • Zero-Egress Sanitizer',
-    projectRef: 'NetsaGuard AI & Healthcare Diagnostic Loop',
+    title: 'Pre-LLM Sanitization & Red-Flag Triage',
+    subtitle: 'Client & Edge Privacy Boundary',
+    desc: 'Before untrusted text reaches external LLM inference, deterministic regex and semantic filters strip PII/PHI and screen acute emergency or injection patterns.',
+    tech: 'Pre-LLM HIPAA PII/PHI Redaction · Deterministic Red-Flag Rules',
+    projectRef: 'MedVoice AI & NetsaGuard AI',
   },
   {
     id: '02',
-    title: 'LangGraph Multi-Agent Orchestrator',
-    subtitle: 'Cyclic State Transitions & Byzantine Consensus',
-    desc: 'Dynamic supervisor agents coordinate specialized worker nodes through cyclic graphs with deterministic state transitions, self-healing retries, and automated peer review before synthesis.',
-    tech: 'LangGraph StateMachine • Multi-Agent Consensus • Cyclic DAGs',
-    projectRef: 'NEXUS Living City & NetsaGuard AI',
+    title: 'LangGraph Cyclic State Orchestrator',
+    subtitle: 'Deterministic Agent Routing & Retries',
+    desc: 'Supervisor and specialist nodes coordinate across explicit LangGraph state schemas with bounded retries, critic verification loops, and structured transitions.',
+    tech: 'LangGraph StateGraph · LangSmith Tracing · pytest Validation',
+    projectRef: 'FalconStream SOC, NEXUS & MedVoice AI',
   },
   {
     id: '03',
     title: 'Model Context Protocol (FastMCP)',
-    subtitle: 'Standardized Sensor & Tool Calling',
-    desc: 'External APIs, database queries, and system actions run through standardized Model Context Protocol (FastMCP) interfaces, allowing agents to execute verifiable real-world commands safely.',
-    tech: 'FastMCP • Tool Schemas • Structured JSON Validation',
-    projectRef: 'NetsaGuard AI & NEXUS Living City',
+    subtitle: 'Typed Tool & Sensor Execution',
+    desc: 'External lookups—such as AbuseIPDB threat intelligence, urban corridor routing, and database queries—run through schema-validated FastMCP tool boundaries.',
+    tech: 'FastMCP · Pydantic Schemas · AbuseIPDB · FastAPI',
+    projectRef: 'NetsaGuard AI & FalconStream SOC',
   },
   {
     id: '04',
-    title: 'ChromaDB Vector Retrieval',
-    subtitle: 'Episodic & Domain Memory',
-    desc: 'Agents retrieve localized knowledge and past interaction contexts via low-latency ChromaDB vector embeddings, eliminating hallucinations and grounding responses in verified truth.',
-    tech: 'ChromaDB • Cosine Similarity • Multi-Modal Embeddings',
-    projectRef: 'NetsaGuard AI & Liqu Yohannes Afework',
+    title: 'ChromaDB Vector Grounding',
+    subtitle: 'Domain Retrieval & Evidence Memory',
+    desc: 'Diagnostic researchers and safety nodes retrieve domain references from ChromaDB vector collections to anchor reasoning in verifiable evidence.',
+    tech: 'ChromaDB · RAG Pipelines · Structured Citations',
+    projectRef: 'MedVoice AI & NetsaGuard AI',
   },
   {
     id: '05',
-    title: 'HITL Validation & Consensus Gate',
-    subtitle: 'Human-In-The-Loop Safety Gate & Audit Trail',
-    desc: 'High-risk actions require cryptographic HMAC authorization or automated Byzantine multi-agent verification before dispatching critical state changes or orbital city actuators.',
-    tech: 'HMAC-SHA256 • HITL Glassmorphism Gate • Cryptographic Audit Trail',
-    projectRef: 'NEXUS Living City & NetsaGuard AI',
+    title: 'HITL & Constitutional Audit Gate',
+    subtitle: 'Llama-Guard 3 Veto & Human Approval',
+    desc: 'High-consequence decisions—city actuator dispatches, SOC incident closures, and clinical summaries—require Llama-Guard 3 safety margins or explicit human sign-off.',
+    tech: 'Llama-Guard 3 Audit · Deterministic Safety-Veto · Mandatory HITL Gate',
+    projectRef: 'NEXUS, FalconStream SOC & MedVoice AI',
+  },
+]
+
+const engineeringNotes = [
+  {
+    meta: 'NEXUS Addis Ababa · Safety',
+    title: 'Deterministic safety vetoes over pure LLM judging',
+    body: 'Llama-Guard 3 scores every dispatch margin, while hard deterministic constraints veto high-risk corridor overrides regardless of model confidence.',
+  },
+  {
+    meta: 'MedVoice AI · Privacy',
+    title: 'Pre-LLM HIPAA redaction & red-flag triage',
+    body: 'Patient identifiers are redacted and emergency red flags are screened deterministically before voice transcripts enter ChromaDB RAG or reasoning nodes.',
+  },
+  {
+    meta: 'FalconStream SOC · Reliability',
+    title: 'Mandatory HITL gates & pytest schema checks',
+    body: 'No alert case closes autonomously. Agents produce structured Evidence and Compliance reports for analyst sign-off, verified by pytest via uv.',
   },
 ]
 
 const skillGroups = [
   {
-    label: 'AGENTIC AI & MULTI-AGENT SWARMS',
+    label: 'Agentic AI & Guardrails',
     icon: Network,
     items: [
-      'LangGraph State Orchestration',
-      'Autonomous Multi-Agent Swarms',
+      'LangGraph',
+      'LangChain',
       'Model Context Protocol (FastMCP)',
-      'Meta Llama 3.3 70B & Modal H100',
-      'ChromaDB Vector Retrieval & RAG',
-      'Byzantine Fault-Tolerant Consensus',
+      'ChromaDB & RAG',
+      'Meta Llama 3.3 70B',
+      'Llama-Guard 3',
+      'Groq & AssemblyAI SDK',
+      'LangSmith Tracing',
     ],
   },
   {
-    label: 'CORE FULL-STACK & WEB APPS',
+    label: 'Full-Stack Engineering',
     icon: Code2,
     items: [
-      'React 19 & TypeScript',
-      'Node.js & Express Architecture',
-      'Python 3.11+ / FastAPI',
-      'RESTful API Microservices',
-      'Three.js 3D Viewport Integrations',
-      'Responsive Glassmorphic UI/UX',
+      'Python',
+      'TypeScript',
+      'JavaScript',
+      'React 19',
+      'FastAPI',
+      'Node.js & Express',
+      'Streamlit',
+      'Mapbox 3D & Three.js',
     ],
   },
   {
-    label: 'DATABASES, CLOUD & DEVOPS',
+    label: 'Data, Testing & Cloud',
     icon: Database,
     items: [
-      'PostgreSQL & MySQL Databases',
+      'PostgreSQL & MySQL',
       'Firebase Firestore & Auth',
-      'Docker Containers & Sandboxes',
-      'Vercel & Modal Cloud Deployments',
-      'Git / GitHub Actions CI/CD',
-      'Multi-Service System Architecture',
+      'pytest & uv',
+      'Modal H100 GPUs',
+      'Vercel & Streamlit Cloud',
+      'Docker & GitHub Actions',
     ],
   },
 ]
 
-const socialLinks = [
-  {
-    label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/hailemichael-tesfaye-2b7114401/',
-    icon: Network,
-  },
-  {
-    label: 'GitHub',
-    href: 'https://github.com/hailemichaeltesfsye-hue',
-    icon: Code2,
-  },
-  {
-    label: 'Telegram',
-    href: 'https://t.me/hailemicha85330',
-    icon: Send,
-  },
-  {
-    label: 'Facebook',
-    href: 'https://www.facebook.com/profile.php?id=61584502285183',
-    icon: Globe2,
-  },
-  {
-    label: 'Gmail',
-    href: 'mailto:hailemichaeltesfsye@gmail.com',
-    icon: Mail,
-  },
-]
+const QUICK_RESPONSES = {
+  nexus: `[NEXUS: THE LIVING CITY — ADDIS ABABA]
+• Event: Meta Global AI Developer Hackathon ($150K Grand Challenge)
+• Scope: 3D geospatial autonomous urban digital twin (11-node neural mesh, bilingual Amharic & English telemetry)
+• Stack: TypeScript, React, Mapbox 3D, Three.js, Meta Llama 3.3 70B, Modal H100 GPU, Meta SAM Vision, Llama-Guard 3
+• Safety: Constitutional audit engine + deterministic safety-veto overrides
+• Live: https://nexus-the-living-city.vercel.app/
+• GitHub: https://github.com/hailemichaeltesfsye-hue/-nexus-the-living-city`,
+  falcon: `[FALCONSTREAM SOC — MULTI-AGENT SECURITY PIPELINE]
+• Scope: 6-stage collaborative SOC triage (SOC Manager, Alert Analyst, Threat Hunter, Compliance, Reporter, Human Approval)
+• Stack: Python, Streamlit, LangGraph, Groq, AbuseIPDB, LangSmith tracing, pytest (uv)
+• Safety: Mandatory Human-In-The-Loop (HITL) approval gate before case closure or escalation
+• Live: https://soc-agent-workforce-2ltjjgpd7uuoyz3pnhpvcu.streamlit.app/
+• GitHub: https://github.com/hailemichaeltesfsye-hue/soc-agent-workforce`,
+  medvoice: `[MEDVOICE AI — 9-NODE DIAGNOSTIC MESH]
+• Event: AssemblyAI Voice Agent Hackathon 2026 (6 languages: Amharic, English, Arabic, Chinese, French, Hindi)
+• Pipeline: Voice Intake -> Emergency Red-Flag Triage -> ChromaDB RAG -> Tree-of-Thoughts -> Self-Healing Critic -> Compliance Guard -> HITL Physician Gate
+• Safety: Pre-LLM HIPAA PII/PHI redaction & deterministic emergency red-flag screening
+• Live: https://healthcare-diagnostic-loop-v2-euskzvszeyupkabzgrz9z2.streamlit.app/
+• GitHub: https://github.com/hailemichaeltesfsye-hue/healthcare-diagnostic-loop-v2`,
+  netsaguard: `[NETSAGUARD AI — LLM GUARDRAILS & DIGITAL RIGHTS]
+• Scope: Prompt-injection detection, localized PII/PHI sanitization, and privacy-preserving content safety hub
+• Stack: Python, LangGraph, FastAPI, FastMCP, ChromaDB, Groq API, React PWA, Firebase
+• Live: https://netsaguard-ai.vercel.app/
+• GitHub: https://github.com/hailemichaeltesfsye-hue/netsaguard-ai`,
+  credentials: `[CREDENTIALS & LEADERSHIP]
+• Campus Chapter Lead — NSK AI (Wollo University - Kombolcha Campus, 2026–Present; selected for 20,000+ learner global community)
+• Certificate of Completion in Agentic Engineering — NSK AI / Zerra Build (Aug 28, 2026)
+  Verify: ${NSK_CERT_URL}
+• B.Sc. Software Engineering — Wollo University (KIOT), Oct 2024 – Present (Expected July 2029)
+• Crew Member (COREMIND) — The Udara Project Hackathon (2025–2026)`,
+  contact: `[CONTACT COORDINATES]
+• Email: hailemichaeltesfsye@gmail.com
+• Phone: (+251) 974 427 403
+• LinkedIn: https://www.linkedin.com/in/hailemichael-tesfaye-2b7114401/
+• GitHub: https://github.com/hailemichaeltesfsye-hue
+• Telegram: https://t.me/hailemicha85330`,
+}
+
+function SystemDiagram({ type, accent }) {
+  if (type === 'nexus') {
+    return (
+      <svg className="project-diagram-svg" viewBox="0 0 360 96" aria-hidden="true">
+        <g stroke="rgba(233,232,225,0.22)" strokeWidth="1.2" fill="none">
+          <path d="M36 48 L112 24 L196 48 L278 24 L324 48" />
+          <path d="M36 48 L112 72 L196 48 L278 72 L324 48" />
+          <path d="M112 24 L112 72" />
+          <path d="M278 24 L278 72" />
+        </g>
+        {[
+          { x: 36, y: 48, label: 'SAM Cam' },
+          { x: 112, y: 24, label: 'Traffic' },
+          { x: 112, y: 72, label: 'ICU Grid' },
+          { x: 196, y: 48, label: '11-Node Mesh' },
+          { x: 278, y: 24, label: 'Guard 3' },
+          { x: 278, y: 72, label: 'Veto' },
+          { x: 324, y: 48, label: '3D Twin' },
+        ].map((n) => (
+          <g key={n.label}>
+            <circle cx={n.x} cy={n.y} r="5" fill="#111310" stroke={accent} strokeWidth="1.8" />
+            <text
+              x={n.x}
+              y={n.y + 15}
+              textAnchor="middle"
+              fill="#9b9e93"
+              fontSize="8.5"
+              fontFamily="JetBrains Mono, monospace"
+            >
+              {n.label}
+            </text>
+          </g>
+        ))}
+      </svg>
+    )
+  }
+  if (type === 'falcon') {
+    const stages = ['Intake', 'Triage', 'AbuseIPDB', 'Compliance', 'HITL Gate', 'Report']
+    return (
+      <svg className="project-diagram-svg" viewBox="0 0 360 96" aria-hidden="true">
+        <line x1="28" y1="44" x2="332" y2="44" stroke="rgba(233,232,225,0.22)" strokeWidth="1.4" />
+        {stages.map((stage, i) => {
+          const x = 30 + i * 60
+          const isGate = stage === 'HITL Gate'
+          return (
+            <g key={stage}>
+              <rect
+                x={x - 22}
+                y={28}
+                width="44"
+                height="32"
+                rx="5"
+                fill={isGate ? 'rgba(128,200,173,0.14)' : '#151713'}
+                stroke={isGate ? accent : 'rgba(233,232,225,0.24)'}
+                strokeWidth="1.3"
+              />
+              <text
+                x={x}
+                y={47}
+                textAnchor="middle"
+                fill={isGate ? accent : '#e9e8e1'}
+                fontSize="8"
+                fontFamily="JetBrains Mono, monospace"
+              >
+                {stage}
+              </text>
+            </g>
+          )
+        })}
+      </svg>
+    )
+  }
+  if (type === 'medvoice') {
+    return (
+      <svg className="project-diagram-svg" viewBox="0 0 360 96" aria-hidden="true">
+        <g stroke="rgba(233,232,225,0.22)" strokeWidth="1.2" fill="none">
+          <path d="M32 48 L96 48 L164 24 L238 24 L318 48" />
+          <path d="M96 48 L164 72 L238 72 L318 48" />
+          <path d="M164 24 L164 72" />
+        </g>
+        {[
+          { x: 32, y: 48, label: '6-Lang Voice' },
+          { x: 96, y: 48, label: 'HIPAA Scrub' },
+          { x: 164, y: 24, label: 'Red-Flag' },
+          { x: 164, y: 72, label: 'Chroma RAG' },
+          { x: 238, y: 24, label: 'ToT Mesh' },
+          { x: 238, y: 72, label: 'Critic' },
+          { x: 318, y: 48, label: 'MD Gate' },
+        ].map((n) => (
+          <g key={n.label}>
+            <circle cx={n.x} cy={n.y} r="5" fill="#111310" stroke={accent} strokeWidth="1.8" />
+            <text
+              x={n.x}
+              y={n.y + 15}
+              textAnchor="middle"
+              fill="#9b9e93"
+              fontSize="8"
+              fontFamily="JetBrains Mono, monospace"
+            >
+              {n.label}
+            </text>
+          </g>
+        ))}
+      </svg>
+    )
+  }
+  return (
+    <svg className="project-diagram-svg" viewBox="0 0 360 96" aria-hidden="true">
+      <g stroke="rgba(233,232,225,0.22)" strokeWidth="1.2" fill="none">
+        <path d="M38 48 L118 48 L206 48 L314 48" />
+        <path d="M118 48 C145 14, 180 14, 206 48" />
+      </g>
+      {[
+        { x: 38, y: 48, label: 'Input' },
+        { x: 118, y: 48, label: 'Injection Guard' },
+        { x: 206, y: 48, label: 'FastMCP Boundary' },
+        { x: 314, y: 48, label: 'Verified Output' },
+      ].map((n) => (
+        <g key={n.label}>
+          <circle cx={n.x} cy={n.y} r="5" fill="#111310" stroke={accent} strokeWidth="1.8" />
+          <text
+            x={n.x}
+            y={n.y + 16}
+            textAnchor="middle"
+            fill="#9b9e93"
+            fontSize="8.5"
+            fontFamily="JetBrains Mono, monospace"
+          >
+            {n.label}
+          </text>
+        </g>
+      ))}
+    </svg>
+  )
+}
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [activeFilter, setActiveFilter] = useState('all')
   const [activeDagStep, setActiveDagStep] = useState(0)
+  const [selectedProject, setSelectedProject] = useState(null)
   const [toastMessage, setToastMessage] = useState('')
-  const [soundEnabled, setSoundEnabled] = useState(false)
-  const [isSpeaking, setIsSpeaking] = useState(false)
-  const hasSpokenRef = useRef(false)
+  const [githubStats, setGithubStats] = useState({
+    publicRepos: 25,
+    yearlyContributions: 234,
+    repos: [],
+    loaded: false,
+  })
 
-  // Sound Synthesizer via Web Audio API
-  const playCyberSound = (freq = 880, duration = 0.08) => {
-    if (!soundEnabled) return
-    try {
-      const audioCtx = new (window.AudioContext || window.webkitAudioContext)()
-      const osc = audioCtx.createOscillator()
-      const gain = audioCtx.createGain()
-      osc.type = 'sine'
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime)
-      gain.gain.setValueAtTime(0.04, audioCtx.currentTime)
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration)
-      osc.connect(gain)
-      gain.connect(audioCtx.destination)
-      osc.start()
-      osc.stop(audioCtx.currentTime + duration)
-    } catch {
-      // AudioContext not allowed or not supported
-    }
-  }
+  // Direct inquiry form state
+  const [formState, setFormState] = useState({
+    name: '',
+    email: '',
+    topic: 'Internship / Full-Stack & Agentic AI',
+    message: '',
+  })
+  const [formStatus, setFormStatus] = useState({ type: '', text: '' })
+  const [formSubmitting, setFormSubmitting] = useState(false)
 
   const showToast = (msg) => {
     setToastMessage(msg)
-    playCyberSound(1040, 0.12)
-    setTimeout(() => setToastMessage(''), 3500)
+    window.setTimeout(() => setToastMessage(''), 3200)
   }
 
-  const copyEmail = () => {
-    navigator.clipboard.writeText('hailemichaeltesfsye@gmail.com')
-    showToast('Copied hailemichaeltesfsye@gmail.com to clipboard!')
-  }
-
-  const [speechRate, setSpeechRate] = useState(1.0)
-  const isSpeakingRef = useRef(false)
-  const autoPlayTriggeredRef = useRef(false)
-
-  // Classical Voice Speech Synthesis Handler
-  const stopSpeech = () => {
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel()
-    }
-    setIsSpeaking(false)
-    isSpeakingRef.current = false
-  }
-
-  const speakGreeting = (rate = speechRate) => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-      return
-    }
-    try {
-      window.speechSynthesis.cancel()
-      const utterance = new SpeechSynthesisUtterance(GREETING_SPEECH)
-      const voices = window.speechSynthesis.getVoices()
-      const preferredVoice =
-        voices.find(
-          (v) =>
-            v.lang.startsWith('en') &&
-            (v.name.includes('Natural') ||
-              v.name.includes('Google') ||
-              v.name.includes('Samantha') ||
-              v.name.includes('Daniel') ||
-              v.name.includes('Arthur') ||
-              v.name.includes('Oliver') ||
-              v.name.includes('David')),
-        ) || voices.find((v) => v.lang.startsWith('en'))
-
-      if (preferredVoice) utterance.voice = preferredVoice
-      utterance.rate = rate
-      utterance.pitch = 1.0
-
-      utterance.onstart = () => {
-        setIsSpeaking(true)
-        isSpeakingRef.current = true
-      }
-      utterance.onend = () => {
-        setIsSpeaking(false)
-        isSpeakingRef.current = false
-      }
-      utterance.onerror = () => {
-        setIsSpeaking(false)
-        isSpeakingRef.current = false
-      }
-
-      window.speechSynthesis.speak(utterance)
-    } catch (e) {
-      setIsSpeaking(false)
-      isSpeakingRef.current = false
+  const copyText = (text, label) => {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text)
+      showToast(`${label} copied to clipboard.`)
     }
   }
 
-  const toggleSpeech = () => {
-    if (isSpeaking) {
-      stopSpeech()
-      showToast('Classical voice companion paused.')
-    } else {
-      speakGreeting(speechRate)
-      playCyberSound(900, 0.1)
-    }
-  }
-
-  const replaySpeech = () => {
-    stopSpeech()
-    setTimeout(() => {
-      speakGreeting(speechRate)
-      playCyberSound(950, 0.08)
-      showToast('Replaying classical voice dispatch...')
-    }, 120)
-  }
-
-  const copyTranscript = () => {
-    navigator.clipboard.writeText(GREETING_SPEECH)
-    showToast('Voice dispatch transcript copied to clipboard!')
-  }
-
-  // Automatic Seamless Voice Playback Without Instruction
   useEffect(() => {
-    if (typeof window === 'undefined') return
-
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.getVoices()
-      window.speechSynthesis.onvoiceschanged = () => {
-        window.speechSynthesis.getVoices()
-      }
-    }
-
-    const triggerPlay = () => {
-      if (autoPlayTriggeredRef.current) return
-      autoPlayTriggeredRef.current = true
-      speakGreeting(1.0)
-    }
-
-    // Direct automated attempt after mount
-    const timer = setTimeout(() => {
-      triggerPlay()
-    }, 600)
-
-    // Seamless interaction triggers (plays naturally on first scroll or touch without instructions)
-    const onNaturalInteraction = () => {
-      if (!isSpeakingRef.current && !autoPlayTriggeredRef.current) {
-        triggerPlay()
-      }
-      detach()
-    }
-
-    const detach = () => {
-      window.removeEventListener('pointerdown', onNaturalInteraction)
-      window.removeEventListener('click', onNaturalInteraction)
-      window.removeEventListener('scroll', onNaturalInteraction)
-      window.removeEventListener('wheel', onNaturalInteraction)
-      window.removeEventListener('touchstart', onNaturalInteraction)
-      window.removeEventListener('keydown', onNaturalInteraction)
-    }
-
-    window.addEventListener('pointerdown', onNaturalInteraction, { passive: true })
-    window.addEventListener('click', onNaturalInteraction, { passive: true })
-    window.addEventListener('scroll', onNaturalInteraction, { passive: true })
-    window.addEventListener('wheel', onNaturalInteraction, { passive: true })
-    window.addEventListener('touchstart', onNaturalInteraction, { passive: true })
-    window.addEventListener('keydown', onNaturalInteraction, { passive: true })
-
+    let active = true
+    fetch('/api/github')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active || !data) return
+        setGithubStats({
+          publicRepos: typeof data.publicRepos === 'number' ? data.publicRepos : 25,
+          yearlyContributions:
+            typeof data.yearlyContributions === 'number' ? data.yearlyContributions : 234,
+          repos: Array.isArray(data.repos) ? data.repos : [],
+          loaded: true,
+        })
+      })
+      .catch(() => {
+        // Keep verified fallback values silently
+      })
     return () => {
-      clearTimeout(timer)
-      detach()
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel()
-      }
+      active = false
     }
   }, [])
 
-  // Handle smooth deep-link scrolling on initial load if hash is present (e.g. #work)
-  // and auto-clean any stale/orphaned #work hash when landing at the top hero section
   useEffect(() => {
-    if (typeof window === 'undefined') return
-
-    const initialHash = window.location.hash
-    if (initialHash && initialHash !== '#top') {
-      const targetId = initialHash.replace('#', '')
-      const targetElement = document.getElementById(targetId)
-      if (targetElement) {
-        const timer = setTimeout(() => {
-          targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' })
-        }, 300)
-        return () => clearTimeout(timer)
-      } else {
-        window.history.replaceState(null, '', window.location.pathname)
-      }
-    } else if (window.scrollY < 200 && window.location.hash) {
-      window.history.replaceState(null, '', window.location.pathname)
-    }
-  }, [])
-
-  // Auto-clean URL hash when user scrolls back to the top Hero section
-  useEffect(() => {
-    if (typeof window === 'undefined') return
-
-    const handleScroll = () => {
-      if (window.scrollY < 180 && window.location.hash) {
-        window.history.replaceState(null, '', window.location.pathname)
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape' && selectedProject) {
+        setSelectedProject(null)
       }
     }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [selectedProject])
 
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
-
-  // Smooth section scroll helper that avoids jarring jumps and manages clean URL state
   const scrollToSection = (e, sectionId) => {
-    if (e && e.preventDefault) e.preventDefault()
+    if (e?.preventDefault) e.preventDefault()
     setMenuOpen(false)
-    playCyberSound(750, 0.05)
-    const targetElement = document.getElementById(sectionId)
-    if (targetElement) {
-      targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' })
-      if (window.history && window.history.replaceState) {
-        window.history.replaceState(null, '', '#' + sectionId)
+    const el = document.getElementById(sectionId)
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }
+
+  const handleInquirySubmit = async (e) => {
+    e.preventDefault()
+    setFormSubmitting(true)
+    setFormStatus({ type: '', text: '' })
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formState),
+      })
+      const data = await res.json()
+      if (!res.ok) {
+        setFormStatus({
+          type: 'error',
+          text: data.error || 'Please check the form fields and try again.',
+        })
+      } else {
+        setFormStatus({
+          type: 'ok',
+          text: 'Inquiry validated. Feel free to also reach out via email or Telegram for immediate reply.',
+        })
+        setFormState({
+          name: '',
+          email: '',
+          topic: 'Internship / Full-Stack & Agentic AI',
+          message: '',
+        })
       }
+    } catch {
+      const mailto = `mailto:hailemichaeltesfsye@gmail.com?subject=${encodeURIComponent(
+        `[Portfolio] ${formState.topic} — ${formState.name}`,
+      )}&body=${encodeURIComponent(`${formState.message}\n\nFrom: ${formState.name} (${formState.email})`)}`
+      window.location.href = mailto
+      setFormStatus({ type: 'ok', text: 'Opening your email client...' })
+    } finally {
+      setFormSubmitting(false)
     }
   }
-
-  // Smooth scroll to top helper
-  const scrollToTop = (e) => {
-    if (e && e.preventDefault) e.preventDefault()
-    setMenuOpen(false)
-    playCyberSound(650, 0.06)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-    if (window.history && window.history.replaceState) {
-      window.history.replaceState(null, '', window.location.pathname)
-    }
-  }
-
-  // Filter projects
-  const filteredProjects = projects.filter((p) => {
-    if (activeFilter === 'all') return true
-    return p.filterTag === activeFilter
-  })
 
   return (
     <div className="site-shell">
-      {/* Majestic Volumetric Sun Light & Celestial Horizon */}
-      <div className="sunlight-container" aria-hidden="true">
-        <div className="sunlight-core" />
-        <div className="sunlight-corona" />
-        <div className="sunlight-rays" />
-        <div className="sunlight-beam-horizontal" />
-        <div className="sunlight-haze" />
-      </div>
-
-      {/* Background Neural Canvas with Solar Dust */}
-      <NeuralMatrixCanvas />
-
-      {/* Navigation */}
+      {/* 3-Zone Top Navigation */}
       <header className="nav-wrap">
-        <nav className="nav container">
-          <a className="brand" href="#top" aria-label="Home" onClick={scrollToTop}>
-            <span className="brand-mark">HM</span>
-            <span className="brand-text">
-              HTM<span>.</span>
-            </span>
+        <nav className="nav container" aria-label="Primary Navigation">
+          <a
+            className="brand"
+            href="#top"
+            onClick={(e) => {
+              e.preventDefault()
+              window.scrollTo({ top: 0, behavior: 'smooth' })
+              setMenuOpen(false)
+            }}
+          >
+            Hailemichael<span>.</span>
           </a>
 
-          <div className="nav-actions">
-            <button
-              className={`sound-toggle ${soundEnabled ? 'is-active' : ''}`}
-              onClick={() => {
-                const next = !soundEnabled
-                setSoundEnabled(next)
-                if (next) showToast('Cyber audio telemetry enabled!')
-                else showToast('Audio muted.')
-              }}
-              aria-label="Toggle Sound Effects"
-              title="Toggle Cyber Sounds"
-            >
-              {soundEnabled ? <Volume2 size={16} /> : <VolumeX size={16} />}
-            </button>
-
-            <button
-              className="menu-button"
-              onClick={() => setMenuOpen(!menuOpen)}
-              aria-label="Toggle Navigation Menu"
-            >
-              {menuOpen ? <X size={20} /> : <Menu size={20} />}
-            </button>
-          </div>
-
-          {menuOpen && (
-            <div
-              className="nav-backdrop"
-              onClick={() => setMenuOpen(false)}
-              aria-hidden="true"
-            />
-          )}
           <div className={`nav-links ${menuOpen ? 'is-open' : ''}`}>
             <a href="#work" onClick={(e) => scrollToSection(e, 'work')}>
-              Featured Systems
+              Systems
             </a>
             <a href="#architecture" onClick={(e) => scrollToSection(e, 'architecture')}>
-              Agentic DAG
+              Architecture
             </a>
-            <a href="#terminal" onClick={(e) => scrollToSection(e, 'terminal')}>
-              CLI Console
+            <a href="#assistant" onClick={(e) => scrollToSection(e, 'assistant')}>
+              Assistant
             </a>
             <a href="#capabilities" onClick={(e) => scrollToSection(e, 'capabilities')}>
               Toolkit
@@ -605,33 +618,59 @@ function App() {
             <a href="#about" onClick={(e) => scrollToSection(e, 'about')}>
               Credentials
             </a>
-            <a className="nav-contact" href="#contact" onClick={(e) => scrollToSection(e, 'contact')}>
-              Let&apos;s Connect <ArrowUpRight size={15} />
+          </div>
+
+          <div className="nav-cta-wrap">
+            <a
+              className="nav-cta"
+              href="#contact"
+              onClick={(e) => scrollToSection(e, 'contact')}
+            >
+              Contact <ArrowUpRight size={15} />
             </a>
+            <button
+              type="button"
+              className="menu-button"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-label="Toggle navigation menu"
+              aria-expanded={menuOpen}
+            >
+              {menuOpen ? <X size={18} /> : <Menu size={18} />}
+            </button>
           </div>
         </nav>
       </header>
+
+      {menuOpen && (
+        <div
+          className="nav-backdrop"
+          onClick={() => setMenuOpen(false)}
+          aria-hidden="true"
+        />
+      )}
 
       <main id="top">
         {/* Hero Section */}
         <section className="hero container">
           <div className="hero-copy">
-            <div className="eyebrow">
-              <span className="status-dot" />
-              <span>Available for Agentic AI & Full-Stack Systems</span>
+            <div className="hero-eyebrow">
+              <span>Open to SWE, Full-Stack &amp; Agentic AI Internships</span>
+              <span className="hero-eyebrow-sep" aria-hidden="true">
+                ·
+              </span>
+              <span>Kombolcha, Ethiopia</span>
             </div>
 
             <h1>
-              Building the <em>next</em>
-              <br />
-              layer of intelligence.
+              Building reliable <em>agentic</em> systems.
             </h1>
 
             <p className="hero-subtitle">
-              I&apos;m <strong>Hailemichael Tesfaye Mekuria</strong>, an{' '}
-              <strong>Agentic AI & Full-Stack Software Engineer</strong> from Ethiopia. I architect
-              autonomous multi-agent digital twins, sovereign privacy defense systems,
-              and high-fidelity web platforms.
+              I&apos;m <strong>Hailemichael Tesfaye Mekuria</strong>, a third-year B.Sc.
+              Software Engineering student at Wollo University (KIOT) and{' '}
+              <strong>NSK AI Campus Chapter Lead</strong>. I architect multi-agent
+              pipelines, deterministic LLM safety guardrails, and full-stack web
+              applications.
             </p>
 
             <div className="hero-actions">
@@ -640,163 +679,216 @@ function App() {
                 href="#work"
                 onClick={(e) => scrollToSection(e, 'work')}
               >
-                Explore Systems <ArrowUpRight size={17} />
+                Explore Systems <ArrowUpRight size={16} />
               </a>
 
-              <button
-                className={`button button-voice ${isSpeaking ? 'is-speaking' : ''}`}
-                onClick={toggleSpeech}
-                aria-label="Toggle AI Voice Greeting"
-              >
-                {isSpeaking ? <VolumeX size={17} /> : <Mic size={17} />}
-                <span>{isSpeaking ? 'Pause Voice Intro' : 'Voice Intro'}</span>
-              </button>
-
               <a
-                className="button button-quiet"
-                href="https://drive.google.com/file/d/1E5KN3Ly_dk847LiMAxsHTQyC3y6biGLI/view?usp=sharing"
+                className="button button-secondary"
+                href={CV_PDF_PATH}
                 target="_blank"
                 rel="noreferrer"
-                onClick={() => playCyberSound(800, 0.05)}
               >
-                Review CV <ExternalLink size={14} />
+                Review 2026/27 CV <ExternalLink size={15} />
+              </a>
+
+              <a
+                className="button button-ghost"
+                href="#assistant"
+                onClick={(e) => scrollToSection(e, 'assistant')}
+              >
+                Ask AI Assistant
               </a>
             </div>
 
             <div className="hero-meta">
-              <span className="meta-line" />
-              <span>Kombolcha, Ethiopia</span>
-              <span className="meta-line" />
-              <span>Wollo University Software Engineering</span>
-              <span className="meta-line" />
-              <span>Meta Global AI Hackathon Competitor</span>
+              <span>Wollo University · Class of 2029</span>
+              <span className="hero-meta-sep" aria-hidden="true">
+                ·
+              </span>
+              <span>Certified in Agentic Engineering (NSK AI)</span>
+              <span className="hero-meta-sep" aria-hidden="true">
+                ·
+              </span>
+              <span>Amharic &amp; English (C1)</span>
             </div>
           </div>
 
-          <div className="hero-visual">
-            <div className="visual-grid" />
-            <div className="photo-cyber-aura" aria-hidden="true" />
-            <div className="photo-scanner-beam" aria-hidden="true" />
-            <div className="orbit orbit-outer">
-              <span className="orbit-node node-one" />
-              <span className="orbit-node node-two" />
+          <aside className="hero-portrait-card">
+            <div className="hero-portrait-media">
+              <img
+                src={PROFILE_PHOTO_PATH}
+                alt="Portrait of Hailemichael Tesfaye Mekuria"
+                referrerPolicy="no-referrer"
+              />
+              <div className="hero-portrait-scrim" aria-hidden="true" />
             </div>
-            <div className="orbit orbit-inner">
-              <span className="orbit-node node-three" />
+            <div className="hero-portrait-caption">
+              <div>
+                <strong>Hailemichael Tesfaye Mekuria</strong>
+                <span>Full-Stack &amp; Agentic AI Engineer</span>
+              </div>
+              <a
+                className="hero-portrait-link"
+                href="https://github.com/hailemichaeltesfsye-hue"
+                target="_blank"
+                rel="noreferrer"
+              >
+                GitHub <ArrowUpRight size={13} />
+              </a>
             </div>
+          </aside>
+        </section>
 
-            <div className="beam-ring" aria-hidden="true" />
-
-            <div className="hero-visual-photo-wrap">
-              <div className="hero-visual-photo-ring" aria-hidden="true" />
-              <div className="hero-visual-photo">
-                <img src="/profile.jpg" alt="Hailemichael Tesfaye Mekuria" />
+        {/* Full-Width Verified Metrics Row */}
+        <section className="metrics-strip" aria-label="Verified Engineering Metrics">
+          <div className="container metrics-grid">
+            <div className="metric-cell">
+              <div className="metric-value tabular-nums">
+                {githubStats.publicRepos}+ Repos
+              </div>
+              <div className="metric-label">
+                {githubStats.yearlyContributions} GitHub contributions (last 12 months)
               </div>
             </div>
-
-            <span className="magic-particle particle-1" />
-            <span className="magic-particle particle-2 mint" />
-            <span className="magic-particle particle-3" />
-            <span className="magic-particle particle-4 mint" />
-            <span className="magic-particle particle-5" />
-            <span className="magic-particle particle-6 mint" />
-
-            <div className="signal signal-one">/ nexus.digital-twin</div>
-            <div className="signal signal-two">/ netsaguard.defense</div>
-            <div className="signal signal-three">/ multi-agent.langgraph</div>
-
-            <div className="visual-caption">
-              <span>01</span> Autonomous intelligence coordinating in motion
+            <div className="metric-cell">
+              <div className="metric-value tabular-nums">4 Flagship Systems</div>
+              <div className="metric-label">
+                Live deployments across Vercel &amp; Streamlit Cloud
+              </div>
+            </div>
+            <div className="metric-cell">
+              <div className="metric-value">Meta &amp; AssemblyAI</div>
+              <div className="metric-label">
+                Global AI Hackathon &amp; Voice Agent 2026 builder
+              </div>
+            </div>
+            <div className="metric-cell">
+              <div className="metric-value">NSK AI Lead</div>
+              <div className="metric-label">
+                Campus Chapter Lead · 20,000+ learner community
+              </div>
             </div>
           </div>
         </section>
 
-        {/* Live Metrics Ticker Strip */}
-        <section className="trust-strip">
-          <div className="container trust-inner">
-            <span className="trust-label">
-              <Bot size={15} /> Verified Reality
-            </span>
-            <span className="trust-tag">🏆 Meta Global AI Hackathon ($150K)</span>
-            <span className="trust-tag">🌐 10+ Live Deployments</span>
-            <span className="trust-tag">🐍 Python 43.4% • TypeScript 33.7%</span>
-            <span className="trust-tag">🛡️ LangGraph State Machine</span>
-            <span className="trust-tag">⚡ Model Context Protocol (FastMCP)</span>
-          </div>
-        </section>
-
-        {/* Selected Work Section */}
+        {/* Flagship Systems Section */}
         <section id="work" className="section container">
           <div className="section-heading">
             <div>
-              <span className="section-kicker">Portfolio Architectures / 2024—26</span>
+              <span className="section-kicker">01 · Flagship Systems</span>
               <h2>
-                Systems made <em>operational.</em>
+                Multi-agent systems <em>in production.</em>
               </h2>
             </div>
-            <p>
-              From the <strong>NEXUS Addis Ababa Digital Twin</strong> to sovereign
-              privacy defense hubs and decentralized healthcare consensus, each project
-              transforms complex agentic logic into live verifiable software.
+            <p className="section-lead">
+              Four core architectures spanning urban digital twins, SOC security triage,
+              multilingual clinical diagnostics, and LLM prompt-injection guardrails.
             </p>
           </div>
 
-          {/* Interactive Filter Bar */}
-          <div className="filter-bar">
-            <button
-              className={`filter-btn ${activeFilter === 'all' ? 'is-active' : ''}`}
-              onClick={() => {
-                setActiveFilter('all')
-                playCyberSound(650, 0.05)
-              }}
-            >
-              All Systems ({projects.length})
-            </button>
-            <button
-              className={`filter-btn ${activeFilter === 'agentic' ? 'is-active' : ''}`}
-              onClick={() => {
-                setActiveFilter('agentic')
-                playCyberSound(750, 0.05)
-              }}
-            >
-              Agentic AI & Swarms (4)
-            </button>
-            <button
-              className={`filter-btn ${activeFilter === 'fullstack' ? 'is-active' : ''}`}
-              onClick={() => {
-                setActiveFilter('fullstack')
-                playCyberSound(850, 0.05)
-              }}
-            >
-              Full-Stack Architecture (2)
-            </button>
+          <div className="project-grid">
+            {flagshipProjects.map((project) => (
+              <article
+                key={project.id}
+                className="project-card"
+                style={{ '--accent': project.accent }}
+              >
+                <div className="project-diagram">
+                  <div className="project-diagram-meta">
+                    <span className="project-diagram-index">
+                      {project.number} · {project.category}
+                    </span>
+                    <span>{project.context}</span>
+                  </div>
+                  <SystemDiagram type={project.diagramType} accent={project.accent} />
+                </div>
+
+                <div className="project-body">
+                  <div className="project-title-row">
+                    <h3>{project.title}</h3>
+                  </div>
+                  <div className="project-subtitle">{project.subtitle}</div>
+                  <p className="project-desc">{project.description}</p>
+
+                  <div className="project-stack-line">
+                    {project.stack.join(' · ')}
+                  </div>
+
+                  <div className="project-links">
+                    <button
+                      type="button"
+                      className="project-btn project-btn-primary"
+                      onClick={() => setSelectedProject(project)}
+                    >
+                      Inspect Architecture <ArrowUpRight size={14} />
+                    </button>
+                    <a
+                      href={project.demo}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="project-btn"
+                    >
+                      <ExternalLink size={14} /> Live Demo
+                    </a>
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="project-btn"
+                    >
+                      <GitFork size={14} /> Source
+                    </a>
+                  </div>
+                </div>
+              </article>
+            ))}
           </div>
 
-          <div className="project-grid">
-            {filteredProjects.map((project) => (
-              <ProjectCard
-                key={project.number}
-                project={project}
-                onPlaySound={playCyberSound}
-              />
-            ))}
+          {/* Foundational Full-Stack & Additional Builds */}
+          <div className="archive-block">
+            <div className="archive-header">
+              <h3>Foundational Full-Stack &amp; Domain Builds</h3>
+              <span>REST APIs, relational databases, payment flows &amp; domain RAG</span>
+            </div>
+
+            <div className="archive-list">
+              {foundationalProjects.map((item) => (
+                <div key={item.title} className="archive-item">
+                  <div className="archive-item-meta">{item.meta}</div>
+                  <h4>{item.title}</h4>
+                  <p>{item.description}</p>
+                  <div className="archive-item-links">
+                    <a href={item.demo} target="_blank" rel="noreferrer">
+                      Live Demo <ExternalLink size={12} />
+                    </a>
+                    <a href={item.github} target="_blank" rel="noreferrer">
+                      Repo <GitFork size={12} />
+                    </a>
+                    {item.secondaryRepo && (
+                      <a href={item.secondaryRepo} target="_blank" rel="noreferrer">
+                        Frontend <GitFork size={12} />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
-        {/* Interactive Architecture DAG Visualizer */}
-        <section id="architecture" className="dag-section">
+        {/* Architecture & Engineering Notes */}
+        <section id="architecture" className="section section-muted">
           <div className="container">
             <div className="section-heading">
-              <div className="dag-intro">
-                <span className="section-kicker">Engineering Blueprint / 02</span>
+              <div>
+                <span className="section-kicker">02 · System Architecture</span>
                 <h2>
-                  How my <em>agentic systems</em> run.
+                  How my <em>agentic pipelines</em> execute safely.
                 </h2>
               </div>
-              <p>
-                A 5-stage sovereign pipeline engineered for fault tolerance, deterministic
-                state transitions, and zero-hallucination execution. Click any node to
-                inspect.
+              <p className="section-lead">
+                A 5-stage engineering pattern combining deterministic pre-LLM filters,
+                LangGraph state machines, FastMCP tool schemas, and mandatory HITL gates.
               </p>
             </div>
 
@@ -804,70 +896,79 @@ function App() {
               <div className="dag-steps">
                 {architectureStages.map((stage, idx) => (
                   <button
+                    type="button"
                     key={stage.id}
                     className={`dag-step-btn ${activeDagStep === idx ? 'is-active' : ''}`}
-                    onClick={() => {
-                      setActiveDagStep(idx)
-                      playCyberSound(600 + idx * 80, 0.06)
-                    }}
+                    onClick={() => setActiveDagStep(idx)}
                   >
-                    <span className="dag-step-num">{stage.id}</span>
+                    <span className="dag-step-num tabular-nums">{stage.id}</span>
                     <div className="dag-step-info">
                       <h4>{stage.title}</h4>
                       <small>{stage.subtitle}</small>
                     </div>
-                    <ChevronRight
-                      size={18}
-                      style={{ marginLeft: 'auto', opacity: activeDagStep === idx ? 1 : 0.4 }}
-                    />
                   </button>
                 ))}
               </div>
 
               <div className="dag-preview-card">
                 <span className="dag-badge">
-                  STAGE {architectureStages[activeDagStep].id} ARCHITECTURE SPEC
+                  Stage {architectureStages[activeDagStep].id} Specification
                 </span>
                 <h3>{architectureStages[activeDagStep].title}</h3>
                 <p>{architectureStages[activeDagStep].desc}</p>
                 <div className="dag-tech-box">
-                  <span>Stack & Implementation:</span>
+                  <span>Stack &amp; Patterns</span>
                   <code>{architectureStages[activeDagStep].tech}</code>
                 </div>
-                <div className="dag-tech-box" style={{ marginTop: '12px' }}>
-                  <span>Implemented In:</span>
-                  <code style={{ color: 'var(--gold)' }}>
-                    {architectureStages[activeDagStep].projectRef}
-                  </code>
+                <div className="dag-tech-box">
+                  <span>Implemented In</span>
+                  <code>{architectureStages[activeDagStep].projectRef}</code>
                 </div>
               </div>
+            </div>
+
+            {/* Guardrails & Evals Engineering Notes */}
+            <div className="notes-grid">
+              {engineeringNotes.map((note) => (
+                <div key={note.title} className="note-card">
+                  <div className="note-meta">{note.meta}</div>
+                  <h4>{note.title}</h4>
+                  <p>{note.body}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* Interactive HTM Agent Console */}
-        <section id="terminal" className="console-section container">
-          <AgentConsole
-            onPlaySound={playCyberSound}
-            onCopyEmail={copyEmail}
-            onToggleVoice={toggleSpeech}
-            isSpeaking={isSpeaking}
-          />
+        {/* Interactive Gemini Portfolio Assistant */}
+        <section id="assistant" className="section container">
+          <div className="section-heading">
+            <div>
+              <span className="section-kicker">03 · Interactive Assistant</span>
+              <h2>
+                Ask about my <em>work &amp; CV.</em>
+              </h2>
+            </div>
+            <p className="section-lead">
+              Powered by Gemini and grounded in my 2026/27 CV and live repositories. Ask
+              a question in natural language or run a quick inspect command below.
+            </p>
+          </div>
+
+          <AgentConsole />
         </section>
 
-        {/* Capabilities Band */}
-        <section id="capabilities" className="capabilities-band">
+        {/* Capabilities & Toolkit */}
+        <section id="capabilities" className="section section-muted">
           <div className="container capabilities-layout">
-            <div className="cap-intro">
-              <span className="section-kicker">The Toolkit / 03</span>
-              <h2>
-                Fluent across
-                <br />
-                <em>the stack.</em>
+            <div>
+              <span className="section-kicker">04 · Technical Toolkit</span>
+              <h2 className="section-title">
+                Fluent across <em>the stack.</em>
               </h2>
-              <p>
-                The strongest systems emerge at the convergence of multi-agent intelligence
-                and full-stack software engineering.
+              <p className="section-lead" style={{ marginTop: '16px' }}>
+                Combining Python multi-agent orchestration and evaluation tooling with
+                TypeScript, React, and relational/vector data layers.
               </p>
             </div>
 
@@ -875,12 +976,19 @@ function App() {
               {skillGroups.map((group) => (
                 <div className="skill-group" key={group.label}>
                   <div className="skill-heading">
-                    <group.icon size={19} />
+                    <group.icon size={17} />
                     <span>{group.label}</span>
                   </div>
                   <div className="skill-items">
-                    {group.items.map((item) => (
-                      <span key={item}>{item}</span>
+                    {group.items.map((item, idx) => (
+                      <span key={item}>
+                        {item}
+                        {idx < group.items.length - 1 && (
+                          <span className="skill-sep" aria-hidden="true">
+                            ·
+                          </span>
+                        )}
+                      </span>
                     ))}
                   </div>
                 </div>
@@ -889,208 +997,387 @@ function App() {
           </div>
         </section>
 
-        {/* About & Credentials Section (Cleaned & Focused on Verified Achievements) */}
-        <section id="about" className="section container about-section">
-          <div className="about-label">
-            <span className="section-kicker">Credentials / 04</span>
-            <div className="vertical-line" />
+        {/* Credentials & Experience */}
+        <section id="about" className="section container">
+          <div className="about-top">
+            <div>
+              <span className="section-kicker">05 · Education &amp; Credentials</span>
+              <h2 className="section-title">
+                Verified <em>background &amp; leadership.</em>
+              </h2>
+            </div>
+
+            <div className="credential-card">
+              <div className="credential-icon">
+                <Award size={19} />
+              </div>
+              <div>
+                <div className="credential-meta">Certified · August 28, 2026</div>
+                <strong>Agentic Engineering Certificate of Completion</strong>
+                <small>NSK AI / Zerra Build Global Cohort</small>
+                <a
+                  href={NSK_CERT_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="credential-verify"
+                >
+                  Verify Certificate <ExternalLink size={12} />
+                </a>
+              </div>
+            </div>
           </div>
 
-          <div className="about-content">
-            <div className="about-top">
-              <h2>
-                Engineering with
-                <br />
-                <em>rigor & curiosity.</em>
-              </h2>
-
-              <div className="credential">
-                <div className="credential-icon">
-                  <Check size={20} />
-                </div>
-                <div>
-                  <span
-                    className="credential-label"
-                    style={{
-                      color: 'var(--gold)',
-                      fontFamily: 'DM Mono',
-                      fontSize: '10px',
-                    }}
-                  >
-                    CERTIFIED / AUGUST 28, 2026
-                  </span>
-                  <strong>Certificate of Completion in Agentic Engineering</strong>
-                  <small>NSK AI / Zerra Build Global Cohort</small>
-                </div>
+          <div className="experience-row">
+            <span className="exp-date tabular-nums">2026 — Present</span>
+            <div>
+              <h3>Campus Chapter Lead</h3>
+              <div className="exp-org">
+                NSK AI · Wollo University (Kombolcha Campus)
               </div>
+              <p>
+                Selected via competitive interview to lead campus AI initiatives within a
+                global community of 20,000+ AI learners across 50 countries. Organizes
+                hands-on technical workshops, mentors engineering students in agentic AI
+                workflows, and grows the campus AI developer ecosystem.
+              </p>
             </div>
+          </div>
 
-            <div className="experience-row">
-              <span className="exp-date">2026</span>
-              <div>
-                <h3>Hackathon Competitor & Lead AI Architect</h3>
-                <p className="exp-org">
-                  Meta Global AI Developer Hackathon ($150K Grand Challenge)
-                </p>
-                <p>
-                  Architected <strong>NEXUS: The Living City</strong>, an autonomous AI
-                  digital twin and metropolitan operating system for Addis Ababa. Integrated
-                  Meta Llama 3.3 70B cognitive reasoning, Modal Serverless H100 GPUs, and
-                  Meta SAM aerial computer vision with Llama-Guard 3 safety guardrails.
-                </p>
+          <div className="experience-row">
+            <span className="exp-date tabular-nums">2025 — Present</span>
+            <div>
+              <h3>Full-Stack &amp; Agentic AI Developer (Independent Projects)</h3>
+              <div className="exp-org">
+                Meta Global AI Hackathon · AssemblyAI Hackathon · Independent Systems
               </div>
+              <p>
+                Architected NEXUS Addis Ababa (11-node 3D emergency digital twin),
+                FalconStream SOC (6-stage LangGraph security operations pipeline with pytest
+                coverage), MedVoice AI (6-language clinical diagnostic mesh), and NetsaGuard
+                AI (FastMCP guardrail layer).
+              </p>
             </div>
+          </div>
 
-            <div className="experience-row">
-              <span className="exp-date">2026 — PRESENT</span>
-              <div>
-                <h3>Campus Lead Candidate & Udara Ambassador</h3>
-                <p className="exp-org">
-                  The Udara Project <span>/ NSK AI · Zerra Build · Wollo University</span>
-                </p>
-                <p>
-                  Orchestrated a tech community strategy to empower African campus students
-                  with Agentic AI and multi-agent development skills. Represented Wollo
-                  University in international technical lead selection and coordinated
-                  awareness campaigns for sovereign AI architectures.
-                </p>
+          <div className="experience-row">
+            <span className="exp-date tabular-nums">Oct 2024 — Present</span>
+            <div>
+              <h3>B.Sc. in Software Engineering (Expected July 2029)</h3>
+              <div className="exp-org">
+                Wollo University · Kombolcha Institute of Technology (EQF Level 6)
               </div>
+              <p>
+                Third-year undergraduate focusing on distributed systems, software
+                architecture, algorithms, relational databases, and applied multi-agent
+                artificial intelligence.
+              </p>
             </div>
+          </div>
 
-            <div className="experience-row">
-              <span className="exp-date">2023 — PRESENT</span>
-              <div>
-                <h3>BSc in Software Engineering</h3>
-                <p className="exp-org">
-                  Wollo University, Kombolcha Institute of Technology (KIOT)
-                </p>
-                <p>
-                  Focusing on distributed systems, artificial intelligence, algorithms,
-                  database management, and enterprise software engineering.
-                </p>
-              </div>
+          <div className="experience-row">
+            <span className="exp-date tabular-nums">2025 — 2026</span>
+            <div>
+              <h3>Crew Member (COREMIND)</h3>
+              <div className="exp-org">The Udara Project Hackathon</div>
+              <p>
+                Participated in Africa&apos;s Largest Virtual AI Class, collaborating with
+                software and AI talent across the continent on multi-agent stress testing
+                and schema validation.
+              </p>
             </div>
           </div>
         </section>
 
-        {/* Contact Section */}
-        <section id="contact" className="contact-band">
-          <div className="container contact-inner-simple">
-            <div className="contact-intro">
-              <span className="section-kicker">Have an ambitious project?</span>
-              <h2>
-                Let&apos;s build it
-                <br />
-                <em>intelligent.</em>
+        {/* Contact & Recruiter Inquiry */}
+        <section id="contact" className="section section-muted">
+          <div className="container contact-layout">
+            <div>
+              <span className="section-kicker">06 · Get in Touch</span>
+              <h2 className="section-title">
+                Open to <em>engineering</em> opportunities.
               </h2>
-              <p>
-                Whether you need autonomous multi-agent pipelines, LangGraph systems, or
-                scalable full-stack architectures, reach out below.
+              <p className="section-lead" style={{ marginTop: '14px' }}>
+                Available for Software Engineering, Full-Stack, and Agentic AI internships
+                or collaborative systems builds.
               </p>
+
+              <div className="contact-links-grid">
+                <button
+                  type="button"
+                  onClick={() => copyText('hailemichaeltesfsye@gmail.com', 'Email')}
+                  className="contact-card"
+                >
+                  <Mail size={18} style={{ color: 'var(--gold)', flexShrink: 0 }} />
+                  <div>
+                    <div>Copy Email</div>
+                    <small>hailemichaeltesfsye@gmail.com</small>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => copyText('+251974427403', 'Phone number')}
+                  className="contact-card"
+                >
+                  <Phone size={18} style={{ color: 'var(--mint)', flexShrink: 0 }} />
+                  <div>
+                    <div>Phone</div>
+                    <small>(+251) 974 427 403</small>
+                  </div>
+                </button>
+
+                <a
+                  href="https://www.linkedin.com/in/hailemichael-tesfaye-2b7114401/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="contact-card"
+                >
+                  <Network size={18} style={{ color: 'var(--gold)', flexShrink: 0 }} />
+                  <div>
+                    <div>LinkedIn</div>
+                    <small>Connect professionally</small>
+                  </div>
+                </a>
+
+                <a
+                  href="https://github.com/hailemichaeltesfsye-hue"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="contact-card"
+                >
+                  <Code2 size={18} style={{ color: 'var(--mint)', flexShrink: 0 }} />
+                  <div>
+                    <div>GitHub</div>
+                    <small>@hailemichaeltesfsye-hue</small>
+                  </div>
+                </a>
+
+                <a
+                  href="https://t.me/hailemicha85330"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="contact-card"
+                >
+                  <Send size={18} style={{ color: 'var(--gold)', flexShrink: 0 }} />
+                  <div>
+                    <div>Telegram</div>
+                    <small>@hailemicha85330</small>
+                  </div>
+                </a>
+
+                <a
+                  href={CV_PDF_PATH}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="contact-card"
+                >
+                  <Copy size={18} style={{ color: 'var(--mint)', flexShrink: 0 }} />
+                  <div>
+                    <div>2026/27 CV</div>
+                    <small>Open PDF resume</small>
+                  </div>
+                </a>
+              </div>
             </div>
 
-            <div className="contact-icons">
-              {socialLinks.map((social) => {
-                const Icon = social.icon
-                if (social.label === 'Gmail') {
-                  return (
-                    <button
-                      key={social.label}
-                      onClick={copyEmail}
-                      className="contact-icon-card"
-                      title="Click to copy email address"
-                    >
-                      <Icon size={22} style={{ color: 'var(--mint)' }} />
-                      <div style={{ textAlign: 'left' }}>
-                        <div>{social.label}</div>
-                        <small
-                          style={{
-                            color: 'var(--muted)',
-                            fontSize: '11px',
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '4px',
-                          }}
-                        >
-                          <Copy size={12} /> Click to Copy
-                        </small>
-                      </div>
-                    </button>
-                  )
-                }
-                return (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="contact-icon-card"
-                    onClick={() => playCyberSound(800, 0.05)}
-                  >
-                    <Icon size={22} style={{ color: 'var(--gold)' }} />
-                    <span>{social.label}</span>
-                  </a>
-                )
-              })}
-            </div>
+            <form className="inquiry-form" onSubmit={handleInquirySubmit}>
+              <div className="inquiry-row">
+                <div className="field">
+                  <label htmlFor="contact-name">Your Name</label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    required
+                    value={formState.name}
+                    onChange={(e) =>
+                      setFormState((s) => ({ ...s, name: e.target.value }))
+                    }
+                    placeholder="Recruiter or Engineer"
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor="contact-email">Email</label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    required
+                    value={formState.email}
+                    onChange={(e) =>
+                      setFormState((s) => ({ ...s, email: e.target.value }))
+                    }
+                    placeholder="you@company.com"
+                  />
+                </div>
+              </div>
+
+              <div className="field">
+                <label htmlFor="contact-topic">Opportunity Type</label>
+                <select
+                  id="contact-topic"
+                  value={formState.topic}
+                  onChange={(e) =>
+                    setFormState((s) => ({ ...s, topic: e.target.value }))
+                  }
+                >
+                  <option value="Internship / Full-Stack & Agentic AI">
+                    Internship / Full-Stack &amp; Agentic AI
+                  </option>
+                  <option value="Software Engineering Role">
+                    Software Engineering Role
+                  </option>
+                  <option value="Research / Hackathon Collaboration">
+                    Research / Hackathon Collaboration
+                  </option>
+                </select>
+              </div>
+
+              <div className="field">
+                <label htmlFor="contact-message">Message</label>
+                <textarea
+                  id="contact-message"
+                  required
+                  value={formState.message}
+                  onChange={(e) =>
+                    setFormState((s) => ({ ...s, message: e.target.value }))
+                  }
+                  placeholder="Share role details, team context, or project scope..."
+                />
+              </div>
+
+              <div className="inquiry-actions">
+                <button
+                  type="submit"
+                  className="button button-primary"
+                  disabled={formSubmitting}
+                >
+                  {formSubmitting ? 'Sending...' : 'Send Inquiry'}
+                </button>
+                <a
+                  className="button button-secondary"
+                  href={`mailto:hailemichaeltesfsye@gmail.com?subject=${encodeURIComponent(
+                    `[Portfolio] ${formState.topic}`,
+                  )}`}
+                >
+                  Open Email Client
+                </a>
+              </div>
+
+              {formStatus.text && (
+                <div
+                  className={`inquiry-feedback ${formStatus.type === 'error' ? 'is-error' : ''}`}
+                  role="status"
+                >
+                  {formStatus.text}
+                </div>
+              )}
+            </form>
           </div>
         </section>
       </main>
 
-      {/* Floating AI Voice Greeting HUD */}
-      <div className={`voice-hud ${isSpeaking ? 'is-active' : ''}`}>
-        <div className="voice-hud-indicator">
-          <div className="sound-wave">
-            <span />
-            <span />
-            <span />
-            <span />
-          </div>
-          <span className="voice-hud-title">
-            {isSpeaking ? 'AI Voice Guide: Speaking...' : 'AI Voice Greeting'}
-          </span>
-        </div>
-        <button
-          className="voice-hud-btn"
-          onClick={toggleSpeech}
-          title={isSpeaking ? 'Pause Voice Greeting' : 'Play Voice Greeting'}
-        >
-          {isSpeaking ? <VolumeX size={13} /> : <Volume2 size={13} />}
-          <span>{isSpeaking ? 'Pause' : 'Play Voice'}</span>
-        </button>
-      </div>
-
       {/* Footer */}
       <footer className="footer container">
         <span>© 2026 Hailemichael Tesfaye Mekuria</span>
-        <span>Agentic AI & Full-Stack Engineer · Kombolcha, Ethiopia</span>
+        <span>Kombolcha, Ethiopia · Wollo University (KIOT)</span>
         <div className="socials">
           <a
             href="https://github.com/hailemichaeltesfsye-hue"
-            aria-label="GitHub Profile"
             target="_blank"
             rel="noreferrer"
           >
-            <Code2 size={18} />
+            GitHub
           </a>
           <a
             href="https://www.linkedin.com/in/hailemichael-tesfaye-2b7114401/"
-            aria-label="LinkedIn Profile"
             target="_blank"
             rel="noreferrer"
           >
-            <Network size={18} />
+            LinkedIn
           </a>
-          <a href="#top" aria-label="Back to top of page" onClick={scrollToTop}>
-            <ChevronDown size={18} className="back-top" />
+          <a href={CV_PDF_PATH} target="_blank" rel="noreferrer">
+            CV PDF
           </a>
         </div>
       </footer>
 
-      {/* Toast Notification */}
+      {/* System Case-Study Modal */}
+      {selectedProject && (
+        <div
+          className="modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="case-study-title"
+          onClick={() => setSelectedProject(null)}
+        >
+          <div className="modal-panel" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <div>
+                <div className="modal-kicker">
+                  {selectedProject.number} · {selectedProject.category} ·{' '}
+                  {selectedProject.context}
+                </div>
+                <h3 id="case-study-title">{selectedProject.title}</h3>
+              </div>
+              <button
+                type="button"
+                className="modal-close"
+                aria-label="Close case study"
+                onClick={() => setSelectedProject(null)}
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <div className="modal-section">
+              <h4>Problem &amp; Operational Scope</h4>
+              <p>{selectedProject.caseStudy.problem}</p>
+            </div>
+
+            <div className="modal-section">
+              <h4>Multi-Agent Architecture</h4>
+              <ul className="modal-list">
+                {selectedProject.caseStudy.architecture.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="modal-section">
+              <h4>Safety Guardrails, Verification &amp; Evals</h4>
+              <p>{selectedProject.caseStudy.safety}</p>
+            </div>
+
+            <div className="modal-section">
+              <h4>Technical Stack</h4>
+              <p>{selectedProject.stack.join(' · ')}</p>
+            </div>
+
+            <div className="modal-footer">
+              <a
+                href={selectedProject.demo}
+                target="_blank"
+                rel="noreferrer"
+                className="button button-primary"
+              >
+                Open Live Demo <ExternalLink size={15} />
+              </a>
+              <a
+                href={selectedProject.github}
+                target="_blank"
+                rel="noreferrer"
+                className="button button-secondary"
+              >
+                View GitHub Source <GitFork size={15} />
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Toast Notice */}
       {toastMessage && (
-        <div className="toast-notice" role="alert">
-          <Sparkles size={16} style={{ color: 'var(--gold)' }} />
+        <div className="toast-notice" role="status">
+          <Check size={15} style={{ color: 'var(--mint)' }} />
           <span>{toastMessage}</span>
         </div>
       )}
@@ -1098,356 +1385,165 @@ function App() {
   )
 }
 
-// Project Card Component
-function ProjectCard({ project, onPlaySound }) {
-  const Icon = project.icon
-  return (
-    <div className={`project-card ${project.accent}`}>
-      <div className="project-top">
-        <span className="project-number">{project.number}</span>
-        <Icon size={19} />
-        <span className="project-category">{project.category}</span>
-        <span className="project-badge">{project.badge}</span>
-      </div>
-
-      <div className="project-art">
-        <div className="art-lines" />
-        <div className="art-icon">
-          <Icon size={38} strokeWidth={1.3} />
-        </div>
-        <span className="art-label">{project.number} / 06</span>
-      </div>
-
-      <div className="project-body">
-        <h3>{project.title}</h3>
-        <h4>{project.subtitle}</h4>
-        <p>{project.description}</p>
-
-        <div className="stack">
-          {project.stack.map((item) => (
-            <span key={item}>{item}</span>
-          ))}
-        </div>
-
-        <div className="project-links">
-          <a
-            href={project.github}
-            target="_blank"
-            rel="noreferrer"
-            className="project-link"
-            onClick={() => onPlaySound?.(700, 0.06)}
-          >
-            <GitFork size={14} /> Source Code
-          </a>
-          {project.demos?.map((demo) => (
-            <a
-              key={demo.href}
-              href={demo.href}
-              target="_blank"
-              rel="noreferrer"
-              className="project-link demo-primary"
-              onClick={() => onPlaySound?.(920, 0.08)}
-            >
-              <ExternalLink size={14} /> {demo.label}
-            </a>
-          ))}
-        </div>
-      </div>
-    </div>
-  )
-}
-
-// Interactive Agent Console Component
-function AgentConsole({ onPlaySound, onCopyEmail, onToggleVoice, isSpeaking }) {
+function AgentConsole() {
   const [history, setHistory] = useState([
     {
-      cmd: 'init --agent-core',
+      cmd: 'welcome',
       output:
-        'HTM Agent Core v3.0 initialized. Status: OPERATIONAL // Orchestrator: LangGraph // Vector Memory: ChromaDB // Cognitive Core: Meta Llama 3.3 70B\nType a command below or click a quick action to inspect Hailemichael\'s systems.',
+        'Ask any question about Hailemichael’s 2026/27 CV, LangGraph pipelines, safety guardrails, or internship readiness—or click a quick command below.',
+      isError: false,
     },
   ])
   const [inputVal, setInputVal] = useState('')
+  const [loading, setLoading] = useState(false)
   const terminalEndRef = useRef(null)
-  const isInitialTerminalMount = useRef(true)
+  const isInitialMount = useRef(true)
 
   useEffect(() => {
-    if (isInitialTerminalMount.current) {
-      isInitialTerminalMount.current = false
+    if (isInitialMount.current) {
+      isInitialMount.current = false
       return
     }
     terminalEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
   }, [history])
 
-  const executeCommand = (raw) => {
-    const cmd = raw.trim().toLowerCase()
-    if (!cmd) return
+  const runQuery = async (raw) => {
+    const trimmed = raw.trim()
+    if (!trimmed || loading) return
 
-    onPlaySound?.(820, 0.05)
-    let output = ''
-
-    if (cmd === 'voice' || cmd === 'speak' || cmd === 'intro') {
-      onToggleVoice?.()
-      output = `[AUDIO SUBSYSTEM]: ${
-        isSpeaking
-          ? 'Paused voice greeting.'
-          : 'Dispatched speech synthesis unit. Playing English voice greeting...'
-      }`
-    } else if (cmd === 'nexus') {
-      output = `[NEXUS: THE LIVING CITY]
-• Event: Meta Global AI Developer Hackathon ($150K Grand Challenge)
-• Role: Lead AI Architect & Developer (Hailemichael Tesfaye Mekuria)
-• Scope: Autonomous AI Digital Twin & Metropolitan OS for Addis Ababa
-• Cognitive Core: Meta Llama 3.3 70B Instruct (11 autonomous municipal agents)
-• Compute Partner: Modal Serverless H100 GPUs ($101.00 USD Grant)
-• Perception Layer: Meta SAM (Segment Anything Model) Vision
-• Safety Floor: Llama-Guard 3 Constitutional AI
-• Live Production URL: https://nexus-the-living-city.vercel.app
-• GitHub: https://github.com/hailemichaeltesfsye-hue/-nexus-the-living-city`
-    } else if (cmd === 'projects' || cmd.includes('project')) {
-      output = `Active Systems Deployed:
-• 01. NEXUS: The Living City [Meta Llama 3.3 70B / Modal H100] -> Live: nexus-the-living-city.vercel.app
-• 02. NetsaGuard AI [LangGraph / Groq / ChromaDB / FastMCP] -> Live on Vercel
-• 03. AI Healthcare Diagnostic Loop v2 [P2P Consensus / Streamlit / Medical Graph]
-• 04. LIQU YOHANNES AFEWOK [Ethiopian Orthodox AI Teacher / RAG / LangGraph] -> Live on Vercel
-• 05. Amazon Full-Stack Architecture [React / Node.js / MySQL / Stripe] -> Live on Vercel
-• 06. Evangadi Forum [React / Node.js / MySQL / JWT Auth] -> Live on Vercel`
-    } else if (cmd === 'skills' || cmd.includes('stack')) {
-      output = `Engineering Stack (100% Reality):
-[Agentic AI] LangGraph, FastMCP, ChromaDB, Meta Llama 3.3 70B, Modal H100 GPUs, Multi-Agent Swarms
-[Languages] Python (43.4%), TypeScript (33.7%), JavaScript (15.5%), HTML/CSS, SQL
-[Frontend] React 19, Vite, Three.js 3D Viewport, Modern HUDs, Glassmorphism
-[Backend & DB] Node.js, Express, FastAPI, PostgreSQL, MySQL, Firebase Firestore, Docker`
-    } else if (cmd === 'credentials' || cmd.includes('cert')) {
-      output = `Verified Credentials & Affiliations:
-• Certificate of Completion in Agentic Engineering (August 28, 2026) - NSK AI / Zerra Build Global Cohort
-• Meta Global AI Developer Hackathon Competitor ($150K Challenge - NEXUS Addis Ababa)
-• BSc in Software Engineering Student - Wollo University (Kombolcha, Ethiopia)
-• Campus Lead Candidate & Udara Ambassador - The Udara Project`
-    } else if (cmd === 'status' || cmd.includes('ping') || cmd === 'stats') {
-      output = `Live GitHub Reality Stats:
-• Public Repositories: 25+
-• Total Annual Contributions: 172+
-• Live Production Demos: 10+
-• Primary Code Language: Python (43.4%)
-• Secondary Code Language: TypeScript (33.7%)
-• LangGraph State Machine: ACTIVE (latency: 18ms)
-• ChromaDB Vector Store: ONLINE (embeddings: 1536-dim)`
-    } else if (cmd === 'contact') {
-      output = `Contact Coordinates:
-• Email: hailemichaeltesfsye@gmail.com
-• LinkedIn: https://www.linkedin.com/in/hailemichael-tesfaye-2b7114401/
-• Portfolio: https://hailemichael-portfolio-psi.vercel.app/
-• Telegram: https://t.me/hailemicha85330
-• GitHub: https://github.com/hailemichaeltesfsye-hue`
-    } else if (cmd === 'clear') {
+    const normalized = trimmed.toLowerCase()
+    if (normalized === 'clear') {
       setHistory([])
       setInputVal('')
       return
-    } else {
-      output = `Command '${cmd}' processed by HTM Core.
-Recognized commands: 'nexus', 'projects', 'skills', 'status', 'credentials', 'voice', 'contact', 'clear'.`
     }
 
-    setHistory((prev) => [...prev, { cmd: raw, output }])
+    if (QUICK_RESPONSES[normalized]) {
+      setHistory((prev) => [
+        ...prev,
+        { cmd: trimmed, output: QUICK_RESPONSES[normalized], isError: false },
+      ])
+      setInputVal('')
+      return
+    }
+
+    setLoading(true)
     setInputVal('')
+    const conversationTurns = history
+      .filter((h) => !h.isError && h.cmd !== 'welcome')
+      .slice(-4)
+      .flatMap((h) => [
+        { role: 'user', text: h.cmd },
+        { role: 'assistant', text: h.output },
+      ])
+
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: trimmed,
+          history: conversationTurns,
+        }),
+      })
+
+      const contentType = res.headers.get('content-type') || ''
+      if (!contentType.includes('application/json')) {
+        throw new Error(
+          'Live AI chat requires the full-stack backend server. Use the quick commands below (nexus, falcon, medvoice, netsaguard, credentials, contact).',
+        )
+      }
+
+      const data = await res.json()
+      if (!res.ok) {
+        throw new Error(data.error || 'Assistant request failed.')
+      }
+
+      setHistory((prev) => [
+        ...prev,
+        { cmd: trimmed, output: data.reply, isError: false },
+      ])
+    } catch (err) {
+      setHistory((prev) => [
+        ...prev,
+        {
+          cmd: trimmed,
+          output:
+            err instanceof Error
+              ? err.message
+              : 'Unable to reach assistant endpoint.',
+          isError: true,
+        },
+      ])
+    } finally {
+      setLoading(false)
+    }
   }
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    executeCommand(inputVal)
+    runQuery(inputVal)
   }
 
   return (
     <div className="terminal-card">
       <div className="terminal-header">
-        <div className="terminal-controls">
-          <span className="term-dot red" />
-          <span className="term-dot yellow" />
-          <span className="term-dot green" />
-        </div>
         <div className="terminal-title">
-          <Terminal size={14} /> HTM_AGENT_CLI // LIVE ORCHESTRATION TERMINAL
+          <Terminal size={15} style={{ color: 'var(--gold)' }} />
+          <span>Portfolio Assistant</span>
         </div>
-        <div className="terminal-status">● AGENT ACTIVE</div>
+        <div className="terminal-mode-label">
+          {loading ? 'Thinking...' : 'Powered by Gemini · CV & Project Grounded'}
+        </div>
       </div>
 
       <div className="terminal-body">
         {history.map((item, idx) => (
           <div key={idx} className="term-line">
             <div>
-              <span className="term-prompt">agent@htm:~$</span>
+              <span className="term-prompt">&gt;</span>
               <span>{item.cmd}</span>
             </div>
-            <div className="term-output" style={{ whiteSpace: 'pre-line' }}>
+            <div className={`term-output ${item.isError ? 'is-error' : ''}`}>
               {item.output}
             </div>
           </div>
         ))}
 
-        <form onSubmit={handleSubmit} style={{ display: 'flex', alignItems: 'center' }}>
-          <span className="term-prompt">agent@htm:~$</span>
+        <form onSubmit={handleSubmit} className="terminal-form">
+          <span className="term-prompt">&gt;</span>
           <input
             type="text"
+            className="terminal-input"
             value={inputVal}
             onChange={(e) => setInputVal(e.target.value)}
-            placeholder="Type 'nexus', 'projects', 'skills', 'voice', 'contact'..."
-            style={{
-              background: 'transparent',
-              border: 'none',
-              color: '#fff',
-              fontFamily: 'inherit',
-              fontSize: '13px',
-              outline: 'none',
-              flex: 1,
-            }}
+            placeholder="Ask about FalconStream SOC, MedVoice HIPAA redaction, or availability..."
+            disabled={loading}
           />
-          <span className="term-cursor" />
+          <button type="submit" className="terminal-submit" disabled={loading || !inputVal.trim()}>
+            {loading ? 'Running...' : 'Ask'}
+          </button>
         </form>
         <div ref={terminalEndRef} />
       </div>
 
       <div className="terminal-chips">
-        <span className="chip-label">Quick Actions:</span>
-        <button type="button" className="terminal-chip" onClick={() => executeCommand('nexus')}>
-          &gt; nexus
-        </button>
-        <button type="button" className="terminal-chip" onClick={() => executeCommand('projects')}>
-          &gt; projects
-        </button>
-        <button type="button" className="terminal-chip" onClick={() => executeCommand('skills')}>
-          &gt; skills
-        </button>
-        <button type="button" className="terminal-chip" onClick={() => executeCommand('status')}>
-          &gt; status
-        </button>
-        <button type="button" className="terminal-chip" onClick={() => executeCommand('credentials')}>
-          &gt; credentials
-        </button>
-        <button type="button" className="terminal-chip" onClick={() => executeCommand('contact')}>
-          &gt; contact
-        </button>
-        <button type="button" className="terminal-chip" onClick={() => executeCommand('clear')}>
-          &gt; clear
-        </button>
+        <span className="chip-label">Quick inspect:</span>
+        {['nexus', 'falcon', 'medvoice', 'netsaguard', 'credentials', 'contact', 'clear'].map(
+          (cmd) => (
+            <button
+              key={cmd}
+              type="button"
+              className="terminal-chip"
+              onClick={() => runQuery(cmd)}
+              disabled={loading}
+            >
+              {cmd}
+            </button>
+          ),
+        )}
       </div>
     </div>
-  )
-}
-
-// Background Neural Particle Canvas
-function NeuralMatrixCanvas() {
-  const canvasRef = useRef(null)
-
-  useEffect(() => {
-    const canvas = canvasRef.current
-    if (!canvas) return
-    const ctx = canvas.getContext('2d')
-    let animationFrameId
-    let width = (canvas.width = window.innerWidth)
-    let height = (canvas.height = window.innerHeight)
-
-    const handleResize = () => {
-      width = canvas.width = window.innerWidth
-      height = canvas.height = window.innerHeight
-    }
-
-    window.addEventListener('resize', handleResize)
-
-    const nodeCount = Math.min(Math.floor((width * height) / 22000), 55)
-    const nodes = []
-
-    for (let i = 0; i < nodeCount; i++) {
-      nodes.push({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.45,
-        vy: (Math.random() - 0.5) * 0.45,
-        radius: Math.random() * 2 + 1.2,
-        color:
-          i % 4 === 0
-            ? 'rgba(255, 220, 90, '
-            : i % 4 === 1
-              ? 'rgba(255, 170, 50, '
-              : i % 4 === 2
-                ? 'rgba(255, 250, 220, '
-                : 'rgba(213, 174, 87, ',
-      })
-    }
-
-    let mouse = { x: -1000, y: -1000 }
-    const handleMouseMove = (e) => {
-      mouse.x = e.clientX
-      mouse.y = e.clientY
-    }
-    window.addEventListener('mousemove', handleMouseMove)
-
-    const render = () => {
-      ctx.clearRect(0, 0, width, height)
-
-      for (let i = 0; i < nodes.length; i++) {
-        const n = nodes[i]
-        n.x += n.vx
-        n.y += n.vy
-
-        if (n.x < 0) n.x = width
-        if (n.x > width) n.x = 0
-        if (n.y < 0) n.y = height
-        if (n.y > height) n.y = 0
-
-        const dx = mouse.x - n.x
-        const dy = mouse.y - n.y
-        const distMouse = Math.sqrt(dx * dx + dy * dy)
-        if (distMouse < 120) {
-          n.x -= (dx / distMouse) * 0.6
-          n.y -= (dy / distMouse) * 0.6
-        }
-
-        ctx.beginPath()
-        ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2)
-        ctx.fillStyle = n.color + '0.65)'
-        ctx.fill()
-
-        for (let j = i + 1; j < nodes.length; j++) {
-          const m = nodes[j]
-          const dist = Math.hypot(n.x - m.x, n.y - m.y)
-          if (dist < 130) {
-            ctx.beginPath()
-            ctx.moveTo(n.x, n.y)
-            ctx.lineTo(m.x, m.y)
-            const alpha = (1 - dist / 130) * 0.18
-            ctx.strokeStyle = 'rgba(255, 215, 90, ' + alpha * 1.25 + ')'
-            ctx.lineWidth = 0.75
-            ctx.stroke()
-          }
-        }
-      }
-
-      animationFrameId = requestAnimationFrame(render)
-    }
-
-    render()
-
-    return () => {
-      window.removeEventListener('resize', handleResize)
-      window.removeEventListener('mousemove', handleMouseMove)
-      cancelAnimationFrame(animationFrameId)
-    }
-  }, [])
-
-  return (
-    <canvas
-      ref={canvasRef}
-      style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        width: '100%',
-        height: '100%',
-        pointerEvents: 'none',
-        zIndex: 0,
-        opacity: 0.6,
-      }}
-    />
   )
 }
 
