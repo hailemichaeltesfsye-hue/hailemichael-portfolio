@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import {
   fetchGitHubSummary,
   generatePortfolioReply,
-  validateContactSubmission,
+  submitContactInquiry,
 } from './shared/geminiPortfolio.ts';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -44,8 +44,8 @@ async function startServer() {
     return res.status(result.status).json(result.payload);
   });
 
-  app.post('/api/contact', (req: Request, res: Response) => {
-    const result = validateContactSubmission(req.body);
+  app.post('/api/contact', async (req: Request, res: Response) => {
+    const result = await submitContactInquiry(req.body);
     return res.status(result.status).json(result.payload);
   });
 

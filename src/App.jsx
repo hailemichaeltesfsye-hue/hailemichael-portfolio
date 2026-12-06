@@ -591,6 +591,7 @@ function App() {
     email: '',
     topic: 'Internship / Full-Stack & Agentic AI',
     message: '',
+    website: '',
   })
   const [formStatus, setFormStatus] = useState({ type: '', text: '' })
   const [formSubmitting, setFormSubmitting] = useState(false)
@@ -714,6 +715,17 @@ function App() {
     }
   }
 
+  const buildMailtoUrl = () => {
+    const subject = `[Portfolio] ${formState.topic}${formState.name ? ` — ${formState.name}` : ''}`
+    const bodyLines = [
+      formState.message || 'Hello Hailemichael,',
+      '',
+      formState.name ? `From: ${formState.name}` : '',
+      formState.email ? `Email: ${formState.email}` : '',
+    ].filter(Boolean)
+    return `mailto:hailemichaeltesfsye@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`
+  }
+
   const handleInquirySubmit = async (e) => {
     e.preventDefault()
     setFormSubmitting(true)
@@ -731,23 +743,33 @@ function App() {
           type: 'error',
           text: data.error || 'Please check the form fields and try again.',
         })
-      } else {
+      } else if (data.delivered) {
+        const viaTelegramOnly =
+          Array.isArray(data.channels) &&
+          data.channels.length === 1 &&
+          data.channels[0] === 'telegram'
         setFormStatus({
           type: 'ok',
-          text: 'Inquiry validated. Feel free to also reach out via email or Telegram for immediate reply.',
+          text: viaTelegramOnly
+            ? 'Inquiry sent to Hailemichael on Telegram! Expect a reply at your email soon.'
+            : 'Inquiry delivered straight to Hailemichael’s inbox! Expect a reply soon.',
         })
         setFormState({
           name: '',
           email: '',
           topic: 'Internship / Full-Stack & Agentic AI',
           message: '',
+          website: '',
         })
+      } else {
+        setFormStatus({
+          type: 'ok',
+          text: 'Opening your email app with this inquiry pre-filled so it reaches Hailemichael directly (or message @hailemicha85330 on Telegram).',
+        })
+        window.location.href = buildMailtoUrl()
       }
     } catch {
-      const mailto = `mailto:hailemichaeltesfsye@gmail.com?subject=${encodeURIComponent(
-        `[Portfolio] ${formState.topic} — ${formState.name}`,
-      )}&body=${encodeURIComponent(`${formState.message}\n\nFrom: ${formState.name} (${formState.email})`)}`
-      window.location.href = mailto
+      window.location.href = buildMailtoUrl()
       setFormStatus({ type: 'ok', text: 'Opening your email client...' })
     } finally {
       setFormSubmitting(false)
@@ -1488,6 +1510,20 @@ function App() {
                   />
                 </div>
 
+                <div className="honeypot-field" aria-hidden="true">
+                  <label htmlFor="contact-website">Website</label>
+                  <input
+                    id="contact-website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={formState.website}
+                    onChange={(e) =>
+                      setFormState((s) => ({ ...s, website: e.target.value }))
+                    }
+                  />
+                </div>
+
                 <div className="inquiry-actions">
                   <button
                     type="submit"
@@ -1498,9 +1534,7 @@ function App() {
                   </button>
                   <a
                     className="button button-secondary"
-                    href={`mailto:hailemichaeltesfsye@gmail.com?subject=${encodeURIComponent(
-                      `[Portfolio] ${formState.topic}`,
-                    )}`}
+                    href={buildMailtoUrl()}
                   >
                     Open Email Client
                   </a>

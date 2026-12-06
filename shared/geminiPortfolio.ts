@@ -298,21 +298,50 @@ export async function fetchGitHubSummary() {
   }
 }
 
-export function validateContactSubmission(rawBody: unknown): {
+function sanitizeSingleLine(value: string): string {
+  return value.replace(/[\r\n]+/g, ' ').trim();
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+const CONTACT_RECIPIENT_EMAIL = 'hailemichaeltesfsye@gmail.com';
+
+export async function submitContactInquiry(rawBody: unknown): Promise<{
   status: number;
   payload: Record<string, unknown>;
-} {
+}> {
   const body = rawBody as {
     name?: unknown;
     email?: unknown;
     topic?: unknown;
     message?: unknown;
+    website?: unknown;
   } | null;
 
-  const name = typeof body?.name === 'string' ? body.name.trim() : '';
-  const email = typeof body?.email === 'string' ? body.email.trim() : '';
-  const topic = typeof body?.topic === 'string' ? body.topic.trim() : 'General';
-  const message = typeof body?.message === 'string' ? body.message.trim() : '';
+  // Silent honeypot check for automated bots
+  if (typeof body?.website === 'string' && body.website.trim().length > 0) {
+    return {
+      status: 200,
+      payload: { ok: true, delivered: true, channels: [] },
+    };
+  }
+
+  const name =
+    typeof body?.name === 'string' ? sanitizeSingleLine(body.name) : '';
+  const email =
+    typeof body?.email === 'string' ? sanitizeSingleLine(body.email) : '';
+  const rawTopic =
+    typeof body?.topic === 'string' ? sanitizeSingleLine(body.topic) : '';
+  const topic = (rawTopic || 'General Inquiry').slice(0, 80);
+  const message =
+    typeof body?.message === 'string' ? body.message.trim() : '';
 
   if (name.length < 2 || name.length > 100) {
     return {
@@ -333,12 +362,146 @@ export function validateContactSubmission(rawBody: unknown): {
     };
   }
 
+  const resendKey = process.env.RESEND_API_KEY?.trim();
+  const web3formsKey = process.env.WEB3FORMS_ACCESS_KEY?.trim();
+  const telegramToken = process.env.TELEGRAM_BOT_TOKEN?.trim();
+  const telegramChatId = process.env.TELEGRAM_CHAT_ID?.trim();
+
+  const tasks: Array<Promise<'email' | 'telegram'>> = [];
+
+  if (resendKey) {
+    tasks.push(
+      (async () => {
+        const res = await fetch('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${resendKey}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            from: 'Portfolio Inquiry <onboarding@resend.dev>',
+            to: [CONTACT_RECIPIENT_EMAIL],
+            reply_to: email,
+            subject: `[Portfolio Inquiry] ${topic} — ${name}`,
+            text: `New inquiry from your portfolio:\n\nName: ${name}\nEmail: ${email}\nTopic: ${topic}\n\nMessage:\n${message}`,
+            html: `<div style="font-family:sans-serif;line-height:1.5;color:#111">
+              <h2 style="margin:0 0 12px">New Portfolio Inquiry</h2>
+              <p><strong>Name:</strong> ${escapeHtml(name)}<br/>
+              <strong>Email:</strong> ${escapeHtml(email)}<br/>
+              <strong>Topic:</strong> ${escapeHtml(topic)}</p>
+              <p style="white-space:pre-wrap;background:#f5f5f4;padding:12px;border-radius:6px">${escapeHtml(message)}</p>
+            </div>`,
+          }),
+          signal: AbortSignal.timeout(8000),
+        });
+        if (!res.ok) {
+          throw new Error(`Resend HTTP ${res.status}`);
+        }
+        return 'email' as const;
+      })(),
+    );
+  }
+
+  if (web3formsKey) {
+    tasks.push(
+      (async () => {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+            'User-Agent': 'Hailemichael-Portfolio/1.0',
+          },
+          body: JSON.stringify({
+            access_key: web3formsKey,
+            subject: `[Portfolio Inquiry] ${topic} — ${name}`,
+            from_name: `${name} (Portfolio)`,
+            name,
+            email,
+            replyto: email,
+            message: `Topic: ${topic}\nSender Email: ${email}\n\n${message}`,
+          }),
+          signal: AbortSignal.timeout(8000),
+        });
+        const data = (await res.json().catch(() => null)) as {
+          success?: boolean;
+        } | null;
+        if (!res.ok || !data?.success) {
+          throw new Error(`Web3Forms HTTP ${res.status}`);
+        }
+        return 'email' as const;
+      })(),
+    );
+  }
+
+  if (telegramToken && telegramChatId) {
+    tasks.push(
+      (async () => {
+        const res = await fetch(
+          `https://api.telegram.org/bot${telegramToken}/sendMessage`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              chat_id: telegramChatId,
+              text: `New Portfolio Inquiry\n\nName: ${name}\nEmail: ${email}\nTopic: ${topic}\n\nMessage:\n${message}`,
+            }),
+            signal: AbortSignal.timeout(8000),
+          },
+        );
+        const data = (await res.json().catch(() => null)) as {
+          ok?: boolean;
+        } | null;
+        if (!res.ok || !data?.ok) {
+          throw new Error(`Telegram HTTP ${res.status}`);
+        }
+        return 'telegram' as const;
+      })(),
+    );
+  }
+
+  if (tasks.length === 0) {
+    return {
+      status: 200,
+      payload: {
+        ok: true,
+        delivered: false,
+        channels: [],
+        received: { name, email, topic },
+        note: 'Direct server delivery is not configured yet. Add RESEND_API_KEY, WEB3FORMS_ACCESS_KEY, or TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID in Vercel Environment Variables.',
+      },
+    };
+  }
+
+  const results = await Promise.allSettled(tasks);
+  const succeeded = Array.from(
+    new Set(
+      results
+        .filter(
+          (r): r is PromiseFulfilledResult<'email' | 'telegram'> =>
+            r.status === 'fulfilled',
+        )
+        .map((r) => r.value),
+    ),
+  );
+
+  if (succeeded.length === 0) {
+    return {
+      status: 502,
+      payload: {
+        error:
+          'Unable to deliver your inquiry right now. Please use Open Email Client or Telegram directly.',
+      },
+    };
+  }
+
   return {
     status: 200,
     payload: {
       ok: true,
-      received: { name, email, topic: topic.slice(0, 80) },
-      note: 'Inquiry validated. Use direct email or Telegram below for immediate response.',
+      delivered: true,
+      channels: succeeded,
+      received: { name, email, topic },
     },
   };
 }
