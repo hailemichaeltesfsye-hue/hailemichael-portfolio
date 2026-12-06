@@ -30,7 +30,7 @@
 
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -42,7 +42,7 @@ body {
   font-family: var(--font-body);
   font-size: 15px;
   line-height: 1.65;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -94,7 +94,6 @@ select:focus-visible {
   will-change: transform;
 }
 
-.site-shell > header,
 .site-shell > main,
 .site-shell > footer {
   position: relative;
@@ -119,7 +118,7 @@ select:focus-visible {
 /* =========================================
    TOP BAR (3-Zone Contract)
    ========================================= */
-.nav-wrap {
+header.nav-wrap {
   position: fixed;
   top: 0;
   left: 0;
