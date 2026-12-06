@@ -334,15 +334,95 @@ const QUICK_RESPONSES = {
 • Telegram: https://t.me/hailemicha85330`,
 }
 
+function Reveal({ children, delay = 0, variant = 'up', className = '' }) {
+  const ref = useRef(null)
+  const [visible, setVisible] = useState(false)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+
+    const checkImmediate = () => {
+      const rect = el.getBoundingClientRect()
+      if (rect.top < window.innerHeight * 0.94) {
+        setVisible(true)
+        return true
+      }
+      return false
+    }
+
+    if (checkImmediate()) return
+
+    if (typeof IntersectionObserver === 'undefined') {
+      setVisible(true)
+      return
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setVisible(true)
+            observer.unobserve(el)
+          }
+        }
+      },
+      { threshold: 0.06, rootMargin: '0px 0px -36px 0px' },
+    )
+
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  const variantClass = variant === 'scale' ? 'reveal-scale' : ''
+  return (
+    <div
+      ref={ref}
+      className={`reveal ${variantClass} ${visible ? 'is-visible' : ''} ${className}`.trim()}
+      style={{ transitionDelay: `${delay}ms` }}
+    >
+      {children}
+    </div>
+  )
+}
+
+function useCountUp(target, active, duration = 850) {
+  const [count, setCount] = useState(0)
+
+  useEffect(() => {
+    if (!active) return
+    let rafId
+    const start = performance.now()
+
+    const tick = (now) => {
+      const progress = Math.min(1, (now - start) / duration)
+      const eased = 1 - Math.pow(1 - progress, 3)
+      setCount(Math.round(target * eased))
+      if (progress < 1) {
+        rafId = requestAnimationFrame(tick)
+      }
+    }
+
+    rafId = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(rafId)
+  }, [target, active, duration])
+
+  return count
+}
+
 function SystemDiagram({ type, accent }) {
   if (type === 'nexus') {
     return (
       <svg className="project-diagram-svg" viewBox="0 0 360 96" aria-hidden="true">
-        <g stroke="rgba(233,232,225,0.22)" strokeWidth="1.2" fill="none">
+        <g stroke="rgba(233,232,225,0.18)" strokeWidth="1.2" fill="none">
           <path d="M36 48 L112 24 L196 48 L278 24 L324 48" />
           <path d="M36 48 L112 72 L196 48 L278 72 L324 48" />
           <path d="M112 24 L112 72" />
           <path d="M278 24 L278 72" />
+        </g>
+        <g stroke={accent} strokeOpacity="0.65" strokeWidth="1.4" fill="none">
+          <path className="diagram-flow-line" d="M36 48 L112 24 L196 48 L278 24 L324 48" />
+          <path className="diagram-flow-line" d="M36 48 L112 72 L196 48 L278 72 L324 48" />
         </g>
         {[
           { x: 36, y: 48, label: 'SAM Cam' },
@@ -374,7 +454,17 @@ function SystemDiagram({ type, accent }) {
     const stages = ['Intake', 'Triage', 'AbuseIPDB', 'Compliance', 'HITL Gate', 'Report']
     return (
       <svg className="project-diagram-svg" viewBox="0 0 360 96" aria-hidden="true">
-        <line x1="28" y1="44" x2="332" y2="44" stroke="rgba(233,232,225,0.22)" strokeWidth="1.4" />
+        <line x1="28" y1="44" x2="332" y2="44" stroke="rgba(233,232,225,0.18)" strokeWidth="1.4" />
+        <line
+          x1="28"
+          y1="44"
+          x2="332"
+          y2="44"
+          stroke={accent}
+          strokeOpacity="0.65"
+          strokeWidth="1.5"
+          className="diagram-flow-line"
+        />
         {stages.map((stage, i) => {
           const x = 30 + i * 60
           const isGate = stage === 'HITL Gate'
@@ -409,10 +499,14 @@ function SystemDiagram({ type, accent }) {
   if (type === 'medvoice') {
     return (
       <svg className="project-diagram-svg" viewBox="0 0 360 96" aria-hidden="true">
-        <g stroke="rgba(233,232,225,0.22)" strokeWidth="1.2" fill="none">
+        <g stroke="rgba(233,232,225,0.18)" strokeWidth="1.2" fill="none">
           <path d="M32 48 L96 48 L164 24 L238 24 L318 48" />
           <path d="M96 48 L164 72 L238 72 L318 48" />
           <path d="M164 24 L164 72" />
+        </g>
+        <g stroke={accent} strokeOpacity="0.65" strokeWidth="1.4" fill="none">
+          <path className="diagram-flow-line" d="M32 48 L96 48 L164 24 L238 24 L318 48" />
+          <path className="diagram-flow-line" d="M96 48 L164 72 L238 72 L318 48" />
         </g>
         {[
           { x: 32, y: 48, label: '6-Lang Voice' },
@@ -442,9 +536,13 @@ function SystemDiagram({ type, accent }) {
   }
   return (
     <svg className="project-diagram-svg" viewBox="0 0 360 96" aria-hidden="true">
-      <g stroke="rgba(233,232,225,0.22)" strokeWidth="1.2" fill="none">
+      <g stroke="rgba(233,232,225,0.18)" strokeWidth="1.2" fill="none">
         <path d="M38 48 L118 48 L206 48 L314 48" />
         <path d="M118 48 C145 14, 180 14, 206 48" />
+      </g>
+      <g stroke={accent} strokeOpacity="0.65" strokeWidth="1.4" fill="none">
+        <path className="diagram-flow-line" d="M38 48 L118 48 L206 48 L314 48" />
+        <path className="diagram-flow-line" d="M118 48 C145 14, 180 14, 206 48" />
       </g>
       {[
         { x: 38, y: 48, label: 'Input' },
@@ -475,8 +573,13 @@ function App() {
   const [activeDagStep, setActiveDagStep] = useState(0)
   const [selectedProject, setSelectedProject] = useState(null)
   const [toastMessage, setToastMessage] = useState('')
+  const [scrollProgress, setScrollProgress] = useState(0)
+  const [isScrolled, setIsScrolled] = useState(false)
+  const [activeSection, setActiveSection] = useState('')
+  const [metricsInView, setMetricsInView] = useState(false)
+  const metricsRef = useRef(null)
   const [githubStats, setGithubStats] = useState({
-    publicRepos: 25,
+    publicRepos: 24,
     yearlyContributions: 234,
     repos: [],
     loaded: false,
@@ -492,6 +595,10 @@ function App() {
   const [formStatus, setFormStatus] = useState({ type: '', text: '' })
   const [formSubmitting, setFormSubmitting] = useState(false)
 
+  const repoCount = useCountUp(githubStats.publicRepos, metricsInView)
+  const contribCount = useCountUp(githubStats.yearlyContributions, metricsInView)
+  const flagshipCount = useCountUp(4, metricsInView, 650)
+
   const showToast = (msg) => {
     setToastMessage(msg)
     window.setTimeout(() => setToastMessage(''), 3200)
@@ -505,13 +612,75 @@ function App() {
   }
 
   useEffect(() => {
+    let rafPending = false
+    const trackedIds = ['work', 'architecture', 'assistant', 'capabilities', 'about', 'contact']
+
+    const updateScrollState = () => {
+      rafPending = false
+      const scrollTop = window.scrollY || document.documentElement.scrollTop || 0
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight
+      const progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0
+
+      setScrollProgress(progress)
+      setIsScrolled(scrollTop > 24)
+
+      let current = ''
+      for (const id of trackedIds) {
+        const el = document.getElementById(id)
+        if (!el) continue
+        const rect = el.getBoundingClientRect()
+        if (rect.top <= 180) {
+          current = id
+        }
+      }
+      setActiveSection(current)
+    }
+
+    const onScroll = () => {
+      if (!rafPending) {
+        rafPending = true
+        requestAnimationFrame(updateScrollState)
+      }
+    }
+
+    updateScrollState()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [])
+
+  useEffect(() => {
+    const el = metricsRef.current
+    if (!el) return
+    if (typeof IntersectionObserver === 'undefined') {
+      setMetricsInView(true)
+      return
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setMetricsInView(true)
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.2 },
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
     let active = true
     fetch('/api/github')
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (!active || !data) return
         setGithubStats({
-          publicRepos: typeof data.publicRepos === 'number' ? data.publicRepos : 25,
+          publicRepos: typeof data.publicRepos === 'number' ? data.publicRepos : 24,
           yearlyContributions:
             typeof data.yearlyContributions === 'number' ? data.yearlyContributions : 234,
           repos: Array.isArray(data.repos) ? data.repos : [],
@@ -587,8 +756,16 @@ function App() {
 
   return (
     <div className="site-shell">
+      <div
+        className="ambient-scroll-layer"
+        aria-hidden="true"
+        style={{
+          transform: `translate3d(0, ${Math.round(scrollProgress * -42)}px, 0)`,
+        }}
+      />
+
       {/* 3-Zone Top Navigation */}
-      <header className="nav-wrap">
+      <header className={`nav-wrap ${isScrolled ? 'is-scrolled' : ''}`}>
         <nav className="nav container" aria-label="Primary Navigation">
           <a
             className="brand"
@@ -603,19 +780,39 @@ function App() {
           </a>
 
           <div className={`nav-links ${menuOpen ? 'is-open' : ''}`}>
-            <a href="#work" onClick={(e) => scrollToSection(e, 'work')}>
+            <a
+              href="#work"
+              className={activeSection === 'work' ? 'is-active' : ''}
+              onClick={(e) => scrollToSection(e, 'work')}
+            >
               Systems
             </a>
-            <a href="#architecture" onClick={(e) => scrollToSection(e, 'architecture')}>
+            <a
+              href="#architecture"
+              className={activeSection === 'architecture' ? 'is-active' : ''}
+              onClick={(e) => scrollToSection(e, 'architecture')}
+            >
               Architecture
             </a>
-            <a href="#assistant" onClick={(e) => scrollToSection(e, 'assistant')}>
+            <a
+              href="#assistant"
+              className={activeSection === 'assistant' ? 'is-active' : ''}
+              onClick={(e) => scrollToSection(e, 'assistant')}
+            >
               Assistant
             </a>
-            <a href="#capabilities" onClick={(e) => scrollToSection(e, 'capabilities')}>
+            <a
+              href="#capabilities"
+              className={activeSection === 'capabilities' ? 'is-active' : ''}
+              onClick={(e) => scrollToSection(e, 'capabilities')}
+            >
               Toolkit
             </a>
-            <a href="#about" onClick={(e) => scrollToSection(e, 'about')}>
+            <a
+              href="#about"
+              className={activeSection === 'about' ? 'is-active' : ''}
+              onClick={(e) => scrollToSection(e, 'about')}
+            >
               Credentials
             </a>
           </div>
@@ -639,6 +836,12 @@ function App() {
             </button>
           </div>
         </nav>
+        <div className="scroll-progress-track" aria-hidden="true">
+          <div
+            className="scroll-progress-bar"
+            style={{ transform: `scaleX(${scrollProgress})` }}
+          />
+        </div>
       </header>
 
       {menuOpen && (
@@ -740,137 +943,151 @@ function App() {
         </section>
 
         {/* Full-Width Verified Metrics Row */}
-        <section className="metrics-strip" aria-label="Verified Engineering Metrics">
+        <section
+          ref={metricsRef}
+          className="metrics-strip"
+          aria-label="Verified Engineering Metrics"
+        >
           <div className="container metrics-grid">
-            <div className="metric-cell">
+            <Reveal delay={0} className="metric-cell">
               <div className="metric-value tabular-nums">
-                {githubStats.publicRepos}+ Repos
+                {metricsInView ? repoCount : githubStats.publicRepos}+ Repos
               </div>
               <div className="metric-label">
-                {githubStats.yearlyContributions} GitHub contributions (last 12 months)
+                {metricsInView ? contribCount : githubStats.yearlyContributions} GitHub
+                contributions (last 12 months)
               </div>
-            </div>
-            <div className="metric-cell">
-              <div className="metric-value tabular-nums">4 Flagship Systems</div>
+            </Reveal>
+            <Reveal delay={70} className="metric-cell">
+              <div className="metric-value tabular-nums">
+                {metricsInView ? flagshipCount : 4} Flagship Systems
+              </div>
               <div className="metric-label">
                 Live deployments across Vercel &amp; Streamlit Cloud
               </div>
-            </div>
-            <div className="metric-cell">
+            </Reveal>
+            <Reveal delay={140} className="metric-cell">
               <div className="metric-value">Meta &amp; AssemblyAI</div>
               <div className="metric-label">
                 Global AI Hackathon &amp; Voice Agent 2026 builder
               </div>
-            </div>
-            <div className="metric-cell">
+            </Reveal>
+            <Reveal delay={210} className="metric-cell">
               <div className="metric-value">NSK AI Lead</div>
               <div className="metric-label">
                 Campus Chapter Lead · 20,000+ learner community
               </div>
-            </div>
+            </Reveal>
           </div>
         </section>
 
         {/* Flagship Systems Section */}
         <section id="work" className="section container">
-          <div className="section-heading">
-            <div>
-              <span className="section-kicker">01 · Flagship Systems</span>
-              <h2>
-                Multi-agent systems <em>in production.</em>
-              </h2>
+          <Reveal>
+            <div className="section-heading">
+              <div>
+                <span className="section-kicker">01 · Flagship Systems</span>
+                <h2>
+                  Multi-agent systems <em>in production.</em>
+                </h2>
+              </div>
+              <p className="section-lead">
+                Four core architectures spanning urban digital twins, SOC security triage,
+                multilingual clinical diagnostics, and LLM prompt-injection guardrails.
+              </p>
             </div>
-            <p className="section-lead">
-              Four core architectures spanning urban digital twins, SOC security triage,
-              multilingual clinical diagnostics, and LLM prompt-injection guardrails.
-            </p>
-          </div>
+          </Reveal>
 
           <div className="project-grid">
-            {flagshipProjects.map((project) => (
-              <article
-                key={project.id}
-                className="project-card"
-                style={{ '--accent': project.accent }}
-              >
-                <div className="project-diagram">
-                  <div className="project-diagram-meta">
-                    <span className="project-diagram-index">
-                      {project.number} · {project.category}
-                    </span>
-                    <span>{project.context}</span>
-                  </div>
-                  <SystemDiagram type={project.diagramType} accent={project.accent} />
-                </div>
-
-                <div className="project-body">
-                  <div className="project-title-row">
-                    <h3>{project.title}</h3>
-                  </div>
-                  <div className="project-subtitle">{project.subtitle}</div>
-                  <p className="project-desc">{project.description}</p>
-
-                  <div className="project-stack-line">
-                    {project.stack.join(' · ')}
+            {flagshipProjects.map((project, idx) => (
+              <Reveal key={project.id} delay={idx * 80} variant="scale">
+                <article
+                  className="project-card"
+                  style={{ '--accent': project.accent, height: '100%' }}
+                >
+                  <div className="project-diagram">
+                    <div className="project-diagram-meta">
+                      <span className="project-diagram-index">
+                        {project.number} · {project.category}
+                      </span>
+                      <span>{project.context}</span>
+                    </div>
+                    <SystemDiagram type={project.diagramType} accent={project.accent} />
                   </div>
 
-                  <div className="project-links">
-                    <button
-                      type="button"
-                      className="project-btn project-btn-primary"
-                      onClick={() => setSelectedProject(project)}
-                    >
-                      Inspect Architecture <ArrowUpRight size={14} />
-                    </button>
-                    <a
-                      href={project.demo}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="project-btn"
-                    >
-                      <ExternalLink size={14} /> Live Demo
-                    </a>
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="project-btn"
-                    >
-                      <GitFork size={14} /> Source
-                    </a>
+                  <div className="project-body">
+                    <div className="project-title-row">
+                      <h3>{project.title}</h3>
+                    </div>
+                    <div className="project-subtitle">{project.subtitle}</div>
+                    <p className="project-desc">{project.description}</p>
+
+                    <div className="project-stack-line">
+                      {project.stack.join(' · ')}
+                    </div>
+
+                    <div className="project-links">
+                      <button
+                        type="button"
+                        className="project-btn project-btn-primary"
+                        onClick={() => setSelectedProject(project)}
+                      >
+                        Inspect Architecture <ArrowUpRight size={14} />
+                      </button>
+                      <a
+                        href={project.demo}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="project-btn"
+                      >
+                        <ExternalLink size={14} /> Live Demo
+                      </a>
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="project-btn"
+                      >
+                        <GitFork size={14} /> Source
+                      </a>
+                    </div>
                   </div>
-                </div>
-              </article>
+                </article>
+              </Reveal>
             ))}
           </div>
 
           {/* Foundational Full-Stack & Additional Builds */}
           <div className="archive-block">
-            <div className="archive-header">
-              <h3>Foundational Full-Stack &amp; Domain Builds</h3>
-              <span>REST APIs, relational databases, payment flows &amp; domain RAG</span>
-            </div>
+            <Reveal>
+              <div className="archive-header">
+                <h3>Foundational Full-Stack &amp; Domain Builds</h3>
+                <span>REST APIs, relational databases, payment flows &amp; domain RAG</span>
+              </div>
+            </Reveal>
 
             <div className="archive-list">
-              {foundationalProjects.map((item) => (
-                <div key={item.title} className="archive-item">
-                  <div className="archive-item-meta">{item.meta}</div>
-                  <h4>{item.title}</h4>
-                  <p>{item.description}</p>
-                  <div className="archive-item-links">
-                    <a href={item.demo} target="_blank" rel="noreferrer">
-                      Live Demo <ExternalLink size={12} />
-                    </a>
-                    <a href={item.github} target="_blank" rel="noreferrer">
-                      Repo <GitFork size={12} />
-                    </a>
-                    {item.secondaryRepo && (
-                      <a href={item.secondaryRepo} target="_blank" rel="noreferrer">
-                        Frontend <GitFork size={12} />
+              {foundationalProjects.map((item, idx) => (
+                <Reveal key={item.title} delay={idx * 75} variant="scale">
+                  <div className="archive-item" style={{ height: '100%' }}>
+                    <div className="archive-item-meta">{item.meta}</div>
+                    <h4>{item.title}</h4>
+                    <p>{item.description}</p>
+                    <div className="archive-item-links">
+                      <a href={item.demo} target="_blank" rel="noreferrer">
+                        Live Demo <ExternalLink size={12} />
                       </a>
-                    )}
+                      <a href={item.github} target="_blank" rel="noreferrer">
+                        Repo <GitFork size={12} />
+                      </a>
+                      {item.secondaryRepo && (
+                        <a href={item.secondaryRepo} target="_blank" rel="noreferrer">
+                          Frontend <GitFork size={12} />
+                        </a>
+                      )}
+                    </div>
                   </div>
-                </div>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -879,62 +1096,68 @@ function App() {
         {/* Architecture & Engineering Notes */}
         <section id="architecture" className="section section-muted">
           <div className="container">
-            <div className="section-heading">
-              <div>
-                <span className="section-kicker">02 · System Architecture</span>
-                <h2>
-                  How my <em>agentic pipelines</em> execute safely.
-                </h2>
-              </div>
-              <p className="section-lead">
-                A 5-stage engineering pattern combining deterministic pre-LLM filters,
-                LangGraph state machines, FastMCP tool schemas, and mandatory HITL gates.
-              </p>
-            </div>
-
-            <div className="dag-layout">
-              <div className="dag-steps">
-                {architectureStages.map((stage, idx) => (
-                  <button
-                    type="button"
-                    key={stage.id}
-                    className={`dag-step-btn ${activeDagStep === idx ? 'is-active' : ''}`}
-                    onClick={() => setActiveDagStep(idx)}
-                  >
-                    <span className="dag-step-num tabular-nums">{stage.id}</span>
-                    <div className="dag-step-info">
-                      <h4>{stage.title}</h4>
-                      <small>{stage.subtitle}</small>
-                    </div>
-                  </button>
-                ))}
-              </div>
-
-              <div className="dag-preview-card">
-                <span className="dag-badge">
-                  Stage {architectureStages[activeDagStep].id} Specification
-                </span>
-                <h3>{architectureStages[activeDagStep].title}</h3>
-                <p>{architectureStages[activeDagStep].desc}</p>
-                <div className="dag-tech-box">
-                  <span>Stack &amp; Patterns</span>
-                  <code>{architectureStages[activeDagStep].tech}</code>
+            <Reveal>
+              <div className="section-heading">
+                <div>
+                  <span className="section-kicker">02 · System Architecture</span>
+                  <h2>
+                    How my <em>agentic pipelines</em> execute safely.
+                  </h2>
                 </div>
-                <div className="dag-tech-box">
-                  <span>Implemented In</span>
-                  <code>{architectureStages[activeDagStep].projectRef}</code>
+                <p className="section-lead">
+                  A 5-stage engineering pattern combining deterministic pre-LLM filters,
+                  LangGraph state machines, FastMCP tool schemas, and mandatory HITL gates.
+                </p>
+              </div>
+            </Reveal>
+
+            <Reveal delay={80}>
+              <div className="dag-layout">
+                <div className="dag-steps">
+                  {architectureStages.map((stage, idx) => (
+                    <button
+                      type="button"
+                      key={stage.id}
+                      className={`dag-step-btn ${activeDagStep === idx ? 'is-active' : ''}`}
+                      onClick={() => setActiveDagStep(idx)}
+                    >
+                      <span className="dag-step-num tabular-nums">{stage.id}</span>
+                      <div className="dag-step-info">
+                        <h4>{stage.title}</h4>
+                        <small>{stage.subtitle}</small>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+
+                <div key={activeDagStep} className="dag-preview-card">
+                  <span className="dag-badge">
+                    Stage {architectureStages[activeDagStep].id} Specification
+                  </span>
+                  <h3>{architectureStages[activeDagStep].title}</h3>
+                  <p>{architectureStages[activeDagStep].desc}</p>
+                  <div className="dag-tech-box">
+                    <span>Stack &amp; Patterns</span>
+                    <code>{architectureStages[activeDagStep].tech}</code>
+                  </div>
+                  <div className="dag-tech-box">
+                    <span>Implemented In</span>
+                    <code>{architectureStages[activeDagStep].projectRef}</code>
+                  </div>
                 </div>
               </div>
-            </div>
+            </Reveal>
 
             {/* Guardrails & Evals Engineering Notes */}
             <div className="notes-grid">
-              {engineeringNotes.map((note) => (
-                <div key={note.title} className="note-card">
-                  <div className="note-meta">{note.meta}</div>
-                  <h4>{note.title}</h4>
-                  <p>{note.body}</p>
-                </div>
+              {engineeringNotes.map((note, idx) => (
+                <Reveal key={note.title} delay={idx * 80} variant="scale">
+                  <div className="note-card" style={{ height: '100%' }}>
+                    <div className="note-meta">{note.meta}</div>
+                    <h4>{note.title}</h4>
+                    <p>{note.body}</p>
+                  </div>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -942,56 +1165,64 @@ function App() {
 
         {/* Interactive Gemini Portfolio Assistant */}
         <section id="assistant" className="section container">
-          <div className="section-heading">
-            <div>
-              <span className="section-kicker">03 · Interactive Assistant</span>
-              <h2>
-                Ask about my <em>work &amp; CV.</em>
-              </h2>
+          <Reveal>
+            <div className="section-heading">
+              <div>
+                <span className="section-kicker">03 · Interactive Assistant</span>
+                <h2>
+                  Ask about my <em>work &amp; CV.</em>
+                </h2>
+              </div>
+              <p className="section-lead">
+                Powered by Gemini and grounded in my 2026/27 CV and live repositories. Ask
+                a question in natural language or run a quick inspect command below.
+              </p>
             </div>
-            <p className="section-lead">
-              Powered by Gemini and grounded in my 2026/27 CV and live repositories. Ask
-              a question in natural language or run a quick inspect command below.
-            </p>
-          </div>
+          </Reveal>
 
-          <AgentConsole />
+          <Reveal delay={80} variant="scale">
+            <AgentConsole />
+          </Reveal>
         </section>
 
         {/* Capabilities & Toolkit */}
         <section id="capabilities" className="section section-muted">
           <div className="container capabilities-layout">
-            <div>
-              <span className="section-kicker">04 · Technical Toolkit</span>
-              <h2 className="section-title">
-                Fluent across <em>the stack.</em>
-              </h2>
-              <p className="section-lead" style={{ marginTop: '16px' }}>
-                Combining Python multi-agent orchestration and evaluation tooling with
-                TypeScript, React, and relational/vector data layers.
-              </p>
-            </div>
+            <Reveal>
+              <div>
+                <span className="section-kicker">04 · Technical Toolkit</span>
+                <h2 className="section-title">
+                  Fluent across <em>the stack.</em>
+                </h2>
+                <p className="section-lead" style={{ marginTop: '16px' }}>
+                  Combining Python multi-agent orchestration and evaluation tooling with
+                  TypeScript, React, and relational/vector data layers.
+                </p>
+              </div>
+            </Reveal>
 
             <div className="skills-list">
-              {skillGroups.map((group) => (
-                <div className="skill-group" key={group.label}>
-                  <div className="skill-heading">
-                    <group.icon size={17} />
-                    <span>{group.label}</span>
+              {skillGroups.map((group, idx) => (
+                <Reveal key={group.label} delay={idx * 80}>
+                  <div className="skill-group">
+                    <div className="skill-heading">
+                      <group.icon size={17} />
+                      <span>{group.label}</span>
+                    </div>
+                    <div className="skill-items">
+                      {group.items.map((item, i) => (
+                        <span key={item}>
+                          {item}
+                          {i < group.items.length - 1 && (
+                            <span className="skill-sep" aria-hidden="true">
+                              ·
+                            </span>
+                          )}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                  <div className="skill-items">
-                    {group.items.map((item, idx) => (
-                      <span key={item}>
-                        {item}
-                        {idx < group.items.length - 1 && (
-                          <span className="skill-sep" aria-hidden="true">
-                            ·
-                          </span>
-                        )}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -999,278 +1230,292 @@ function App() {
 
         {/* Credentials & Experience */}
         <section id="about" className="section container">
-          <div className="about-top">
-            <div>
-              <span className="section-kicker">05 · Education &amp; Credentials</span>
-              <h2 className="section-title">
-                Verified <em>background &amp; leadership.</em>
-              </h2>
-            </div>
-
-            <div className="credential-card">
-              <div className="credential-icon">
-                <Award size={19} />
-              </div>
+          <Reveal>
+            <div className="about-top">
               <div>
-                <div className="credential-meta">Certified · August 28, 2026</div>
-                <strong>Agentic Engineering Certificate of Completion</strong>
-                <small>NSK AI / Zerra Build Global Cohort</small>
-                <a
-                  href={NSK_CERT_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="credential-verify"
-                >
-                  Verify Certificate <ExternalLink size={12} />
-                </a>
+                <span className="section-kicker">05 · Education &amp; Credentials</span>
+                <h2 className="section-title">
+                  Verified <em>background &amp; leadership.</em>
+                </h2>
+              </div>
+
+              <div className="credential-card">
+                <div className="credential-icon">
+                  <Award size={19} />
+                </div>
+                <div>
+                  <div className="credential-meta">Certified · August 28, 2026</div>
+                  <strong>Agentic Engineering Certificate of Completion</strong>
+                  <small>NSK AI / Zerra Build Global Cohort</small>
+                  <a
+                    href={NSK_CERT_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="credential-verify"
+                  >
+                    Verify Certificate <ExternalLink size={12} />
+                  </a>
+                </div>
               </div>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="experience-row">
-            <span className="exp-date tabular-nums">2026 — Present</span>
-            <div>
-              <h3>Campus Chapter Lead</h3>
-              <div className="exp-org">
-                NSK AI · Wollo University (Kombolcha Campus)
+          <Reveal delay={40}>
+            <div className="experience-row">
+              <span className="exp-date tabular-nums">2026 — Present</span>
+              <div>
+                <h3>Campus Chapter Lead</h3>
+                <div className="exp-org">
+                  NSK AI · Wollo University (Kombolcha Campus)
+                </div>
+                <p>
+                  Selected via competitive interview to lead campus AI initiatives within a
+                  global community of 20,000+ AI learners across 50 countries. Organizes
+                  hands-on technical workshops, mentors engineering students in agentic AI
+                  workflows, and grows the campus AI developer ecosystem.
+                </p>
               </div>
-              <p>
-                Selected via competitive interview to lead campus AI initiatives within a
-                global community of 20,000+ AI learners across 50 countries. Organizes
-                hands-on technical workshops, mentors engineering students in agentic AI
-                workflows, and grows the campus AI developer ecosystem.
-              </p>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="experience-row">
-            <span className="exp-date tabular-nums">2025 — Present</span>
-            <div>
-              <h3>Full-Stack &amp; Agentic AI Developer (Independent Projects)</h3>
-              <div className="exp-org">
-                Meta Global AI Hackathon · AssemblyAI Hackathon · Independent Systems
+          <Reveal delay={90}>
+            <div className="experience-row">
+              <span className="exp-date tabular-nums">2025 — Present</span>
+              <div>
+                <h3>Full-Stack &amp; Agentic AI Developer (Independent Projects)</h3>
+                <div className="exp-org">
+                  Meta Global AI Hackathon · AssemblyAI Hackathon · Independent Systems
+                </div>
+                <p>
+                  Architected NEXUS Addis Ababa (11-node 3D emergency digital twin),
+                  FalconStream SOC (6-stage LangGraph security operations pipeline with pytest
+                  coverage), MedVoice AI (6-language clinical diagnostic mesh), and NetsaGuard
+                  AI (FastMCP guardrail layer).
+                </p>
               </div>
-              <p>
-                Architected NEXUS Addis Ababa (11-node 3D emergency digital twin),
-                FalconStream SOC (6-stage LangGraph security operations pipeline with pytest
-                coverage), MedVoice AI (6-language clinical diagnostic mesh), and NetsaGuard
-                AI (FastMCP guardrail layer).
-              </p>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="experience-row">
-            <span className="exp-date tabular-nums">Oct 2024 — Present</span>
-            <div>
-              <h3>B.Sc. in Software Engineering (Expected July 2029)</h3>
-              <div className="exp-org">
-                Wollo University · Kombolcha Institute of Technology (EQF Level 6)
+          <Reveal delay={140}>
+            <div className="experience-row">
+              <span className="exp-date tabular-nums">Oct 2024 — Present</span>
+              <div>
+                <h3>B.Sc. in Software Engineering (Expected July 2029)</h3>
+                <div className="exp-org">
+                  Wollo University · Kombolcha Institute of Technology (EQF Level 6)
+                </div>
+                <p>
+                  Third-year undergraduate focusing on distributed systems, software
+                  architecture, algorithms, relational databases, and applied multi-agent
+                  artificial intelligence.
+                </p>
               </div>
-              <p>
-                Third-year undergraduate focusing on distributed systems, software
-                architecture, algorithms, relational databases, and applied multi-agent
-                artificial intelligence.
-              </p>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="experience-row">
-            <span className="exp-date tabular-nums">2025 — 2026</span>
-            <div>
-              <h3>Crew Member (COREMIND)</h3>
-              <div className="exp-org">The Udara Project Hackathon</div>
-              <p>
-                Participated in Africa&apos;s Largest Virtual AI Class, collaborating with
-                software and AI talent across the continent on multi-agent stress testing
-                and schema validation.
-              </p>
+          <Reveal delay={190}>
+            <div className="experience-row">
+              <span className="exp-date tabular-nums">2025 — 2026</span>
+              <div>
+                <h3>Crew Member (COREMIND)</h3>
+                <div className="exp-org">The Udara Project Hackathon</div>
+                <p>
+                  Participated in Africa&apos;s Largest Virtual AI Class, collaborating with
+                  software and AI talent across the continent on multi-agent stress testing
+                  and schema validation.
+                </p>
+              </div>
             </div>
-          </div>
+          </Reveal>
         </section>
 
         {/* Contact & Recruiter Inquiry */}
         <section id="contact" className="section section-muted">
           <div className="container contact-layout">
-            <div>
-              <span className="section-kicker">06 · Get in Touch</span>
-              <h2 className="section-title">
-                Open to <em>engineering</em> opportunities.
-              </h2>
-              <p className="section-lead" style={{ marginTop: '14px' }}>
-                Available for Software Engineering, Full-Stack, and Agentic AI internships
-                or collaborative systems builds.
-              </p>
+            <Reveal>
+              <div>
+                <span className="section-kicker">06 · Get in Touch</span>
+                <h2 className="section-title">
+                  Open to <em>engineering</em> opportunities.
+                </h2>
+                <p className="section-lead" style={{ marginTop: '14px' }}>
+                  Available for Software Engineering, Full-Stack, and Agentic AI internships
+                  or collaborative systems builds.
+                </p>
 
-              <div className="contact-links-grid">
-                <button
-                  type="button"
-                  onClick={() => copyText('hailemichaeltesfsye@gmail.com', 'Email')}
-                  className="contact-card"
-                >
-                  <Mail size={18} style={{ color: 'var(--gold)', flexShrink: 0 }} />
-                  <div>
-                    <div>Copy Email</div>
-                    <small>hailemichaeltesfsye@gmail.com</small>
-                  </div>
-                </button>
+                <div className="contact-links-grid">
+                  <button
+                    type="button"
+                    onClick={() => copyText('hailemichaeltesfsye@gmail.com', 'Email')}
+                    className="contact-card"
+                  >
+                    <Mail size={18} style={{ color: 'var(--gold)', flexShrink: 0 }} />
+                    <div>
+                      <div>Copy Email</div>
+                      <small>hailemichaeltesfsye@gmail.com</small>
+                    </div>
+                  </button>
 
-                <button
-                  type="button"
-                  onClick={() => copyText('+251974427403', 'Phone number')}
-                  className="contact-card"
-                >
-                  <Phone size={18} style={{ color: 'var(--mint)', flexShrink: 0 }} />
-                  <div>
-                    <div>Phone</div>
-                    <small>(+251) 974 427 403</small>
-                  </div>
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => copyText('+251974427403', 'Phone number')}
+                    className="contact-card"
+                  >
+                    <Phone size={18} style={{ color: 'var(--mint)', flexShrink: 0 }} />
+                    <div>
+                      <div>Phone</div>
+                      <small>(+251) 974 427 403</small>
+                    </div>
+                  </button>
 
-                <a
-                  href="https://www.linkedin.com/in/hailemichael-tesfaye-2b7114401/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="contact-card"
-                >
-                  <Network size={18} style={{ color: 'var(--gold)', flexShrink: 0 }} />
-                  <div>
-                    <div>LinkedIn</div>
-                    <small>Connect professionally</small>
-                  </div>
-                </a>
+                  <a
+                    href="https://www.linkedin.com/in/hailemichael-tesfaye-2b7114401/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="contact-card"
+                  >
+                    <Network size={18} style={{ color: 'var(--gold)', flexShrink: 0 }} />
+                    <div>
+                      <div>LinkedIn</div>
+                      <small>Connect professionally</small>
+                    </div>
+                  </a>
 
-                <a
-                  href="https://github.com/hailemichaeltesfsye-hue"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="contact-card"
-                >
-                  <Code2 size={18} style={{ color: 'var(--mint)', flexShrink: 0 }} />
-                  <div>
-                    <div>GitHub</div>
-                    <small>@hailemichaeltesfsye-hue</small>
-                  </div>
-                </a>
+                  <a
+                    href="https://github.com/hailemichaeltesfsye-hue"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="contact-card"
+                  >
+                    <Code2 size={18} style={{ color: 'var(--mint)', flexShrink: 0 }} />
+                    <div>
+                      <div>GitHub</div>
+                      <small>@hailemichaeltesfsye-hue</small>
+                    </div>
+                  </a>
 
-                <a
-                  href="https://t.me/hailemicha85330"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="contact-card"
-                >
-                  <Send size={18} style={{ color: 'var(--gold)', flexShrink: 0 }} />
-                  <div>
-                    <div>Telegram</div>
-                    <small>@hailemicha85330</small>
-                  </div>
-                </a>
+                  <a
+                    href="https://t.me/hailemicha85330"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="contact-card"
+                  >
+                    <Send size={18} style={{ color: 'var(--gold)', flexShrink: 0 }} />
+                    <div>
+                      <div>Telegram</div>
+                      <small>@hailemicha85330</small>
+                    </div>
+                  </a>
 
-                <a
-                  href={CV_PDF_PATH}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="contact-card"
-                >
-                  <Copy size={18} style={{ color: 'var(--mint)', flexShrink: 0 }} />
-                  <div>
-                    <div>2026/27 CV</div>
-                    <small>Open PDF resume</small>
-                  </div>
-                </a>
+                  <a
+                    href={CV_PDF_PATH}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="contact-card"
+                  >
+                    <Copy size={18} style={{ color: 'var(--mint)', flexShrink: 0 }} />
+                    <div>
+                      <div>2026/27 CV</div>
+                      <small>Open PDF resume</small>
+                    </div>
+                  </a>
+                </div>
               </div>
-            </div>
+            </Reveal>
 
-            <form className="inquiry-form" onSubmit={handleInquirySubmit}>
-              <div className="inquiry-row">
+            <Reveal delay={100} variant="scale">
+              <form className="inquiry-form" onSubmit={handleInquirySubmit}>
+                <div className="inquiry-row">
+                  <div className="field">
+                    <label htmlFor="contact-name">Your Name</label>
+                    <input
+                      id="contact-name"
+                      type="text"
+                      required
+                      value={formState.name}
+                      onChange={(e) =>
+                        setFormState((s) => ({ ...s, name: e.target.value }))
+                      }
+                      placeholder="Recruiter or Engineer"
+                    />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="contact-email">Email</label>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      required
+                      value={formState.email}
+                      onChange={(e) =>
+                        setFormState((s) => ({ ...s, email: e.target.value }))
+                      }
+                      placeholder="you@company.com"
+                    />
+                  </div>
+                </div>
+
                 <div className="field">
-                  <label htmlFor="contact-name">Your Name</label>
-                  <input
-                    id="contact-name"
-                    type="text"
-                    required
-                    value={formState.name}
+                  <label htmlFor="contact-topic">Opportunity Type</label>
+                  <select
+                    id="contact-topic"
+                    value={formState.topic}
                     onChange={(e) =>
-                      setFormState((s) => ({ ...s, name: e.target.value }))
+                      setFormState((s) => ({ ...s, topic: e.target.value }))
                     }
-                    placeholder="Recruiter or Engineer"
+                  >
+                    <option value="Internship / Full-Stack & Agentic AI">
+                      Internship / Full-Stack &amp; Agentic AI
+                    </option>
+                    <option value="Software Engineering Role">
+                      Software Engineering Role
+                    </option>
+                    <option value="Research / Hackathon Collaboration">
+                      Research / Hackathon Collaboration
+                    </option>
+                  </select>
+                </div>
+
+                <div className="field">
+                  <label htmlFor="contact-message">Message</label>
+                  <textarea
+                    id="contact-message"
+                    required
+                    value={formState.message}
+                    onChange={(e) =>
+                      setFormState((s) => ({ ...s, message: e.target.value }))
+                    }
+                    placeholder="Share role details, team context, or project scope..."
                   />
                 </div>
-                <div className="field">
-                  <label htmlFor="contact-email">Email</label>
-                  <input
-                    id="contact-email"
-                    type="email"
-                    required
-                    value={formState.email}
-                    onChange={(e) =>
-                      setFormState((s) => ({ ...s, email: e.target.value }))
-                    }
-                    placeholder="you@company.com"
-                  />
+
+                <div className="inquiry-actions">
+                  <button
+                    type="submit"
+                    className="button button-primary"
+                    disabled={formSubmitting}
+                  >
+                    {formSubmitting ? 'Sending...' : 'Send Inquiry'}
+                  </button>
+                  <a
+                    className="button button-secondary"
+                    href={`mailto:hailemichaeltesfsye@gmail.com?subject=${encodeURIComponent(
+                      `[Portfolio] ${formState.topic}`,
+                    )}`}
+                  >
+                    Open Email Client
+                  </a>
                 </div>
-              </div>
 
-              <div className="field">
-                <label htmlFor="contact-topic">Opportunity Type</label>
-                <select
-                  id="contact-topic"
-                  value={formState.topic}
-                  onChange={(e) =>
-                    setFormState((s) => ({ ...s, topic: e.target.value }))
-                  }
-                >
-                  <option value="Internship / Full-Stack & Agentic AI">
-                    Internship / Full-Stack &amp; Agentic AI
-                  </option>
-                  <option value="Software Engineering Role">
-                    Software Engineering Role
-                  </option>
-                  <option value="Research / Hackathon Collaboration">
-                    Research / Hackathon Collaboration
-                  </option>
-                </select>
-              </div>
-
-              <div className="field">
-                <label htmlFor="contact-message">Message</label>
-                <textarea
-                  id="contact-message"
-                  required
-                  value={formState.message}
-                  onChange={(e) =>
-                    setFormState((s) => ({ ...s, message: e.target.value }))
-                  }
-                  placeholder="Share role details, team context, or project scope..."
-                />
-              </div>
-
-              <div className="inquiry-actions">
-                <button
-                  type="submit"
-                  className="button button-primary"
-                  disabled={formSubmitting}
-                >
-                  {formSubmitting ? 'Sending...' : 'Send Inquiry'}
-                </button>
-                <a
-                  className="button button-secondary"
-                  href={`mailto:hailemichaeltesfsye@gmail.com?subject=${encodeURIComponent(
-                    `[Portfolio] ${formState.topic}`,
-                  )}`}
-                >
-                  Open Email Client
-                </a>
-              </div>
-
-              {formStatus.text && (
-                <div
-                  className={`inquiry-feedback ${formStatus.type === 'error' ? 'is-error' : ''}`}
-                  role="status"
-                >
-                  {formStatus.text}
-                </div>
-              )}
-            </form>
+                {formStatus.text && (
+                  <div
+                    className={`inquiry-feedback ${formStatus.type === 'error' ? 'is-error' : ''}`}
+                    role="status"
+                  >
+                    {formStatus.text}
+                  </div>
+                )}
+              </form>
+            </Reveal>
           </div>
         </section>
       </main>

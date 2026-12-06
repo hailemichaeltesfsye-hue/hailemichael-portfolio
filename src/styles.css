@@ -79,10 +79,26 @@ select:focus-visible {
 .site-shell {
   position: relative;
   min-height: 100vh;
+  background: var(--bg);
+}
+
+.ambient-scroll-layer {
+  position: fixed;
+  inset: -12%;
+  pointer-events: none;
+  z-index: 0;
   background:
-    radial-gradient(circle at 85% 6%, rgba(128, 200, 173, 0.06), transparent 36%),
-    radial-gradient(circle at 12% 28%, rgba(213, 174, 87, 0.05), transparent 40%),
-    var(--bg);
+    radial-gradient(circle at 82% 14%, rgba(128, 200, 173, 0.085), transparent 34%),
+    radial-gradient(circle at 16% 42%, rgba(213, 174, 87, 0.065), transparent 38%),
+    radial-gradient(circle at 70% 82%, rgba(185, 168, 220, 0.045), transparent 36%);
+  will-change: transform;
+}
+
+.site-shell > header,
+.site-shell > main,
+.site-shell > footer {
+  position: relative;
+  z-index: 1;
 }
 
 /* Scrollbar */
@@ -109,10 +125,35 @@ select:focus-visible {
   left: 0;
   width: 100%;
   z-index: 100;
-  background: rgba(16, 17, 15, 0.9);
+  background: rgba(16, 17, 15, 0.84);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
+  transition: background 0.22s ease, border-color 0.22s ease;
+}
+
+.nav-wrap.is-scrolled {
+  background: rgba(13, 14, 12, 0.95);
+  border-bottom-color: var(--line-strong);
+}
+
+.scroll-progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: transparent;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scroll-progress-bar {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--mint));
+  transform-origin: left center;
+  will-change: transform;
 }
 
 .nav {
@@ -167,11 +208,13 @@ select:focus-visible {
   transition: transform 0.18s ease;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a.is-active {
   color: var(--ink);
 }
 
-.nav-links a:hover::after {
+.nav-links a:hover::after,
+.nav-links a.is-active::after {
   transform: scaleX(1);
 }
 
@@ -1599,9 +1642,68 @@ section[id] {
   }
 }
 
+/* =========================================
+   DYNAMIC SCROLL REVEAL & MOTION
+   ========================================= */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.reveal-scale {
+  transform: translate3d(0, 18px, 0) scale(0.985);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.diagram-flow-line {
+  stroke-dasharray: 5 7;
+  animation: diagramFlow 3.4s linear infinite;
+}
+
+.project-card:hover .diagram-flow-line {
+  animation-duration: 1.8s;
+}
+
+@keyframes diagramFlow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.dag-preview-card {
+  animation: panelFadeIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes panelFadeIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .reveal,
+  .reveal.reveal-scale {
+    opacity: 1 !important;
+    transform: none !important;
   }
   *,
   *::before,
