@@ -578,12 +578,6 @@ function App() {
   const [activeSection, setActiveSection] = useState('')
   const [metricsInView, setMetricsInView] = useState(false)
   const metricsRef = useRef(null)
-  const [githubStats, setGithubStats] = useState({
-    publicRepos: 24,
-    yearlyContributions: 234,
-    repos: [],
-    loaded: false,
-  })
 
   // Direct inquiry form state
   const [formState, setFormState] = useState({
@@ -596,8 +590,6 @@ function App() {
   const [formStatus, setFormStatus] = useState({ type: '', text: '' })
   const [formSubmitting, setFormSubmitting] = useState(false)
 
-  const repoCount = useCountUp(githubStats.publicRepos, metricsInView)
-  const contribCount = useCountUp(githubStats.yearlyContributions, metricsInView)
   const flagshipCount = useCountUp(4, metricsInView, 650)
 
   const showToast = (msg) => {
@@ -672,28 +664,6 @@ function App() {
     )
     observer.observe(el)
     return () => observer.disconnect()
-  }, [])
-
-  useEffect(() => {
-    let active = true
-    fetch('/api/github')
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (!active || !data) return
-        setGithubStats({
-          publicRepos: typeof data.publicRepos === 'number' ? data.publicRepos : 24,
-          yearlyContributions:
-            typeof data.yearlyContributions === 'number' ? data.yearlyContributions : 234,
-          repos: Array.isArray(data.repos) ? data.repos : [],
-          loaded: true,
-        })
-      })
-      .catch(() => {
-        // Keep verified fallback values silently
-      })
-    return () => {
-      active = false
-    }
   }, [])
 
   useEffect(() => {
@@ -1003,19 +973,16 @@ function App() {
           <div className="container metrics-grid">
             <Reveal delay={0} className="metric-cell">
               <div className="metric-value tabular-nums">
-                {metricsInView ? repoCount : githubStats.publicRepos}+ Repos
-              </div>
-              <div className="metric-label">
-                {metricsInView ? contribCount : githubStats.yearlyContributions} GitHub
-                contributions (last 12 months)
-              </div>
-            </Reveal>
-            <Reveal delay={70} className="metric-cell">
-              <div className="metric-value tabular-nums">
                 {metricsInView ? flagshipCount : 4} Flagship Systems
               </div>
               <div className="metric-label">
                 Live deployments across Vercel &amp; Streamlit Cloud
+              </div>
+            </Reveal>
+            <Reveal delay={70} className="metric-cell">
+              <div className="metric-value">Agentic &amp; Safety</div>
+              <div className="metric-label">
+                LangGraph DAGs, FastMCP &amp; Llama-Guard 3 guardrails
               </div>
             </Reveal>
             <Reveal delay={140} className="metric-cell">
